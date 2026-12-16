@@ -1,0 +1,22 @@
+name: Offline checks and independent C++ recount
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Proof records, paper tables, shard plan and C++ recount
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run reviewer offline check suite, red-team falsifier and independent recount
+        run: |
+          python3 -B review/check.py --red-team --recount
+          python3 -B ci/lean_ci.py plan

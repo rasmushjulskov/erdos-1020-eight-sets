@@ -1,0 +1,236 @@
+name: Lean proof verification (from source)
+# Full from-source build, per-module replay, fresh empty-environment replay,
+# Formal Conjectures bridge check and negative boundary controls.
+# Trigger manually from the Actions tab on the published commit/branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Offline integrity, paper arithmetic, recount and shard plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run full offline suite, red-team falsifier and independent C++ recount
+        run: |
+          python3 -B review/check.py --red-team --recount
+          python3 -B ci/lean_ci.py plan
+
+  lopez-base:
+    name: Shard lopez-base
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: lopez-base
+          jobs: '2'
+
+  eight-base:
+    name: Shard eight-base
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: eight-base
+          jobs: '2'
+
+  six-part1:
+    name: Shard six-${{ matrix.chain }}-1
+    needs: lopez-base
+    strategy:
+      fail-fast: false
+      matrix:
+        chain: [ImpinAPlus, ImpinCPlus, ImpoutBPlus, ImpoutCPlus]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: six-${{ matrix.chain }}-1
+          jobs: '1'
+          download_name_1: objects-lopez-base
+
+  seven-wave:
+    name: Shard ${{ matrix.group }}
+    needs: lopez-base
+    strategy:
+      fail-fast: false
+      matrix:
+        group:
+          - seven-present-1
+          - seven-present-2
+          - seven-present-3
+          - seven-present-4
+          - seven-absent-1
+          - seven-absent-2
+          - seven-absent-3
+          - seven-absent-4
+          - seven-absent-5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: ${{ matrix.group }}
+          jobs: '2'
+          download_name_1: objects-lopez-base
+
+  six-part2:
+    name: Shard six-${{ matrix.chain }}-2
+    needs: [lopez-base, six-part1]
+    strategy:
+      fail-fast: false
+      matrix:
+        chain: [ImpinAPlus, ImpinCPlus, ImpoutBPlus, ImpoutCPlus]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: six-${{ matrix.chain }}-2
+          jobs: '1'
+          download_name_1: objects-lopez-base
+          download_name_2: objects-six-${{ matrix.chain }}-1
+
+  six-part3:
+    name: Shard six-ImpoutCPlus-3
+    needs: [lopez-base, six-part1, six-part2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: six-ImpoutCPlus-3
+          jobs: '1'
+          download_name_1: objects-lopez-base
+          download_name_2: objects-six-ImpoutCPlus-1
+          download_name_3: objects-six-ImpoutCPlus-2
+
+  eight-wave2:
+    name: Shard ${{ matrix.group }}
+    needs: eight-base
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [eight-rem, eight-p1, eight-q1, eight-q0]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: ${{ matrix.group }}
+          jobs: '2'
+          download_name_1: objects-eight-base
+
+  eight-mid:
+    name: Shard eight-mid
+    needs: [eight-base, eight-wave2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: eight-mid
+          jobs: '2'
+          download_pattern: objects-eight-*
+
+  eight-maps:
+    name: Shard eight-maps
+    needs: [eight-base, eight-wave2, eight-mid]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: eight-maps
+          jobs: '2'
+          download_pattern: objects-eight-*
+
+  eight-higher:
+    name: Shard eight-higher
+    needs: [lopez-base, eight-base, eight-wave2, eight-mid, eight-maps]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: eight-higher
+          jobs: '2'
+          download_name_1: objects-lopez-base
+          download_pattern: objects-eight-*
+
+  report:
+    name: Assemble final proofs, fresh empty-environment replay & negative controls
+    needs: [seven-wave, six-part2, six-part3, eight-higher]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: report
+          jobs: '2'
+          download_pattern: objects-*
+      - name: Print final verification summary
+        run: |
+          {
+            echo "## Lean from-source verification summary"
+            echo ""
+            echo "All 2,106 local modules compiled and individually replayed from source in one run, followed by an empty-environment \`leanchecker --fresh -v ExactStatement\` replay, Formal Conjectures bridge check (\`review/Check1020.lean\`), and tampered-boundary negative controls."
+            echo ""
+            echo "### Fresh replay output"
+            echo '```text'
+            cat "${{ runner.temp }}/outgoing/logs/ExactStatement.fresh.txt"
+            echo '```'
+            echo ""
+            echo "### Formal Conjectures bridge (Check1020)"
+            echo '```text'
+            cat "${{ runner.temp }}/outgoing/logs/Check1020.build.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

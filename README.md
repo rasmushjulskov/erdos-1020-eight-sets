@@ -2,7 +2,7 @@
 
 **Private research draft · Erdős matching conjecture, r = 8 and k = 4**
 
-[Read the paper](paper/main.pdf) · [Lean statements](proof/src/ExactStatement.lean) · [Verification guide](proof/README.md) · [Release checks](REVIEW.md)
+[Read the paper](paper/main.pdf) · [Structural note](paper/structural/note.pdf) · [Lean statements](proof/src/ExactStatement.lean) · [Verification guide](VERIFYING.md) · [Proof build guide](proof/README.md) · [Release checks](REVIEW.md)
 
 Let a family consist of distinct eight-element subsets of an n-element set. Suppose it contains no four pairwise disjoint members. The table gives its largest possible size and every family attaining that size. Here C(n,r) is the binomial coefficient.
 
@@ -16,17 +16,35 @@ At **33 points** the maximum is **8,031,231**. If no triple meets every member, 
 
 At **36 points and above**, the exact maximum under the additional restriction that no triple meets every member is C(n,8) − C(n−3,8) + 1 − C(n−11,7). The [formal classification](proof/src/ExactStatement.lean) also describes the maximizing families under this restriction.
 
+## Additional higher-rank theorems in Lean
+
+Beyond the eight-set manuscript, the compiled Lean development ([ExactStatement.lean](proof/src/ExactStatement.lean), [FourCases.lean](proof/src/FourCases.lean), [HigherCases.lean](proof/src/HigherCases.lean)) also establishes k = 4 results for higher uniformities using only the standard axioms:
+
+- **Rank 9 (all n ≠ 37, 38):** `EightFiniteSets.nine_maximum` and `nine_equality` prove the triple-star maximum and uniqueness for every n ≥ 39 (improving Frankl's 2013 threshold n ≥ 60 by 21 points), `nine_bounds` gives explicit upper bounds at the two remaining populations (`73,628,232` at n = 37 and `93,302,284` at n = 38), `nine_reduction` / `test_thirty_eight` isolate the remaining finite obstructions, and `nine_restricted` / `nine_restricted_equality` / `nine_counts` settle the uncovered problem for every n ≥ 42 (vs. n ≥ 252 in Frankl–Kupavskii).
+- **Ranks 9 through 38:** `Erdos1020.higher_stars`, `higher_mixed` and `higher_counts` prove the unrestricted star bound (starting at `ordinaryStart r`, e.g. n ≥ 39 for r = 9, n ≥ 45 for r = 10, n ≥ 52 for r = 11, up to n ≥ 261 for r = 38, strictly below 7r − 3 throughout) and the uncovered Hilton–Milner bound with equality and counts (starting at `restrictedStart r`, e.g. n ≥ 42 for r = 9, n ≥ 48 for r = 10, n ≥ 55 for r = 11, up to n ≥ 269 for r = 38, vs. 28r).
+
+These higher-rank theorems are formally proved in Lean and verified by the same axiom audit, though the current prose draft in [paper/main.pdf](paper/main.pdf) covers rank eight only. A separate partial research note ([paper/structural/note.pdf](paper/structural/note.pdf), checked by [paper/structural/check.py](paper/structural/check.py)) derives certificate-free structural obstructions on 33 points.
+
 ## Check the result
 
-On a POSIX host with Python 3.10 or later, run these commands from the repository root.
+On a POSIX host with Python 3.10 or later, run the single-command reviewer audit from the repository root:
+
+```sh
+python3 -B review/check.py
+```
+
+Add `--offline` to skip the Formal Conjectures upstream comparisons, `--red-team` to run the adversarial static scanner, empirical 6-branch C++17 falsifier and mutation tests ([scripts/red_team.py](scripts/red_team.py)), or `--recount` (requires a C++17 compiler) to also run the independent integer recount of all 515,459,440 projection inputs and 512,826 weighted rows. See [VERIFYING.md](VERIFYING.md) and [Dockerfile](Dockerfile) for clean-room Linux verification and the independent upstream challenge ([scripts/upstream_challenge.py](scripts/upstream_challenge.py)). The individual scripts remain callable directly:
 
 ```sh
 python3 -B proof/verify.py --check
 python3 -B proof/tests/test_verifier.py
 python3 -B scripts/check_paper.py
+python3 -B paper/structural/check.py
+python3 -B scripts/red_team.py
+python3 -B ci/lean_ci.py plan
 ```
 
-These commands check sources, recorded evidence, the verifier and numerical tables in the manuscript. To recompute the finite bounds separately, run `python3 -B proof/finite/recount.py` with a C++17 compiler installed. To compile and replay the mathematical proof, follow the [Lean instructions](proof/README.md#rebuild-the-proof).
+To verify all 2,106 Lean modules from source in a single clean GitHub Actions run — including per-module `leanchecker` replay, an empty-environment `leanchecker --fresh -v ExactStatement` replay, the [Formal Conjectures statement bridge](review/Check1020.lean), and the [tampered-boundary negative controls](review/negative/tamper_33.lean) — trigger [the Lean verification workflow](.github/workflows/lean.yml) (`workflow_dispatch`). For local builds, follow the [Lean instructions](proof/README.md#rebuild-the-proof).
 
 ## Scope and credit
 

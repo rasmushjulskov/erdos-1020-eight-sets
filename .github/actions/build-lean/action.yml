@@ -1,0 +1,90 @@
+name: Build and replay one Lean shard
+description: Compile assigned Lean modules from source, replay each with leanchecker, and publish run-local objects.
+inputs:
+  group:
+    description: Shard name defined in ci/lean_ci.py
+    required: true
+  jobs:
+    description: Concurrent single-threaded Lean processes
+    default: '2'
+  download_name_1:
+    description: Optional exact upstream artifact name to download
+    default: ''
+  download_name_2:
+    description: Optional second exact upstream artifact name to download
+    default: ''
+  download_name_3:
+    description: Optional third exact upstream artifact name to download
+    default: ''
+  download_pattern:
+    description: Optional simple glob pattern (no brace expansion) for upstream artifacts
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Install pinned Lean and Mathlib modules
+      shell: bash
+      run: bash ci/install-lean.sh "${{ runner.temp }}/mathlib4"
+
+    - name: Download upstream artifact 1
+      if: inputs.download_name_1 != ''
+      uses: actions/download-artifact@v4
+      with:
+        name: ${{ inputs.download_name_1 }}
+        path: ${{ runner.temp }}/incoming
+
+    - name: Download upstream artifact 2
+      if: inputs.download_name_2 != ''
+      uses: actions/download-artifact@v4
+      with:
+        name: ${{ inputs.download_name_2 }}
+        path: ${{ runner.temp }}/incoming
+
+    - name: Download upstream artifact 3
+      if: inputs.download_name_3 != ''
+      uses: actions/download-artifact@v4
+      with:
+        name: ${{ inputs.download_name_3 }}
+        path: ${{ runner.temp }}/incoming
+
+    - name: Download upstream artifacts matching pattern
+      if: inputs.download_pattern != ''
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.download_pattern }}
+        path: ${{ runner.temp }}/incoming
+        merge-multiple: true
+
+    - name: Compile and replay shard from source
+      shell: bash
+      env:
+        GROUP: ${{ inputs.group }}
+        JOBS: ${{ inputs.jobs }}
+        HAS_INCOMING: ${{ inputs.download_name_1 != '' || inputs.download_name_2 != '' || inputs.download_name_3 != '' || inputs.download_pattern != '' }}
+      run: |
+        export PATH="$HOME/.elan/bin:$PATH"
+        ulimit -s 65536
+        args=(--group "$GROUP" --mathlib "${{ runner.temp }}/mathlib4" --out "${{ runner.temp }}/outgoing" --jobs "$JOBS")
+        if [[ "$HAS_INCOMING" == "true" ]]; then
+          args+=(--incoming "${{ runner.temp }}/incoming")
+        fi
+        python3 -u -B ci/lean_ci.py run "${args[@]}"
+
+    - name: Upload shard objects for downstream jobs in this run
+      if: inputs.group != 'report'
+      uses: actions/upload-artifact@v4
+      with:
+        name: objects-${{ inputs.group }}
+        path: ${{ runner.temp }}/outgoing/
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 1
+
+    - name: Upload final verification report (fresh replay, axioms, negative controls)
+      if: inputs.group == 'report'
+      uses: actions/upload-artifact@v4
+      with:
+        name: verification-report
+        path: ${{ runner.temp }}/outgoing/
+        if-no-files-found: error
+        retention-days: 90

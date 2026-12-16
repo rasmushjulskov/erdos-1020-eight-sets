@@ -73,11 +73,15 @@ def source_audit():
     for m, row in MODULES.items():
         require(re.fullmatch(r'[A-Za-z0-9_]+', m), f'Bad module name {m}')
         path = HOME / 'src' / (m + '.lean')
-        require(not path.is_symlink() and hash_file(path) == row['sha256'], f'Source mismatch at {m}')
-        # Plain one-module imports are used throughout this pinned source tree.
-        with path.open('rb') as f:
-            header = f.read(20000)
-        direct = re.findall(rb'^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+([a-zA-Z0-9._]+)', header, re.M)
+        require(not path.is_symlink(), f'Symlink source at {m}')
+        # Read the full source file once (no prefix cap) so both hash and
+        # import/header checks cover every byte without double I/O.
+        raw = path.read_bytes()
+        require(sha(raw) == row['sha256'], f'Source mismatch at {m}')
+        if b'prelude' in raw or b'module' in raw:
+            require(not re.search(rb'^[ \t]*(?:prelude|module)\b', raw, re.M),
+                    f'Unexpected prelude/module header at {m}')
+        direct = re.findall(rb'^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+([a-zA-Z0-9._]+)', raw, re.M) if b'import' in raw else []
         require(sorted({d.decode() for d in direct}) == row['imports'], f'Import mismatch at {m}')
         ext.update(set(row['imports']) - MODULES.keys())
     math = set((HOME / 'MathlibModules.txt').read_text().splitlines())
@@ -119,7 +123,7 @@ def package_audit():
     require({f'src/{m}.lean' for m in MODULES} <= files, 'Source missing from manifest')
     require({'MODULES.json', 'verify.py', 'tools/integrity.py', 'MathlibModules.txt',
              'tests/Claims.lean', 'tools/Declarations.lean', 'finite/recount.py', 'finite/inputs.sha256',
-             'evidence/results.json', 'evidence/logs.zip', 'lean-toolchain'} <= files,
+             'evidence/results.json', 'evidence/logs.zip', 'evidence/declarations.txt', 'lean-toolchain'} <= files,
             'Incomplete package manifest')
     print(f'Package checksums passed for {len(files)} files.')
 
@@ -164,10 +168,26 @@ def evidence_audit():
     require(sorted(warnings) == sorted(data['stats']['warnings']), 'Warning inventory mismatch')
     require(data['stats']['modules'] == len(results) and data['stats']['axiom_reports'] == reports,
             'Mismatched totals in the record')
+    check_declarations_record(evidence / 'declarations.txt', len(results))
     print(f'Recorded evidence passed for {len(results)} builds, {len(results)} individual replays, '
           f'{reports} printed axiom reports. Fresh replay present: {"fresh" in data}.')
     print('This audit checks records only. Use --build to run the prover locally.')
     return has_fresh
+
+
+def check_declarations_record(path, expected_modules):
+    require(path.is_file(), 'Missing declaration audit record')
+    text = path.read_text()
+    require(not BAD.search(text), 'Unexpected diagnostic in declarations record')
+    m_mod = re.search(r'from (\d+) imported modules\.', text)
+    require(m_mod and int(m_mod.group(1)) == expected_modules,
+            'Module count mismatch in declarations record')
+    require('No locally declared axioms. All local axiom lists passed.' in text,
+            'Declaration audit did not confirm zero local axioms')
+    m_ax = re.search(r'Axioms reached by traversal \[([^\]]*)\]', text)
+    require(m_ax is not None, 'Missing traversal axiom summary in declarations record')
+    traversed = {x.strip() for x in m_ax.group(1).split(',') if x.strip()}
+    require(traversed <= ALLOWED, f'Unexpected axioms in traversal record: {traversed - ALLOWED}')
 
 def upstream_audit(checkout):
     names = {'if_pos': 'ite_eq_left', 'if_neg': 'ite_eq_right',

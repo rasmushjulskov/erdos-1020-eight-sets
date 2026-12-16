@@ -58,6 +58,43 @@ class ProofChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Source mismatch at ExactStatement'):
                 audit.source_audit()
 
+    def test_late_import_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / 'src'
+            src.mkdir()
+            padded = ('-- ' + 'x' * 99 + '\n') * 250 + 'import HiddenBadModule\n'
+            assert len(padded.encode()) > 20000
+            (src / 'ExactStatement.lean').write_text(padded)
+            (root / 'MathlibModules.txt').write_text('')
+            fake_mods = {'ExactStatement': {'sha256': audit.sha(padded.encode()), 'imports': []}}
+            fake_dag = {'ExactStatement': set()}
+            with patch.object(audit, 'HOME', root), \
+                 patch.object(audit, 'MODULES', fake_mods), \
+                 patch.object(audit, 'DAG', fake_dag):
+                with self.assertRaisesRegex(ValueError, 'Import mismatch at ExactStatement'):
+                    audit.source_audit()
+
+    def test_bad_declarations_record_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / 'declarations.txt'
+            bad.write_text(
+                'Inspected 10 local declarations including 2 theorems from 2106 imported modules.\n'
+                'No locally declared axioms. All local axiom lists passed.\n'
+                'Direct traversal of 26 roots reached 10 constants from 2106 modules.\n'
+                'Axioms reached by traversal [Quot.sound, Lean.ofReduceBool, propext]\n'
+            )
+            with self.assertRaises(ValueError):
+                audit.check_declarations_record(bad, 2106)
+            bad2 = Path(tmp) / 'declarations2.txt'
+            bad2.write_text(
+                'Inspected 10 local declarations including 2 theorems from 100 imported modules.\n'
+                'No locally declared axioms. All local axiom lists passed.\n'
+                'Axioms reached by traversal [propext]\n'
+            )
+            with self.assertRaisesRegex(ValueError, 'Module count mismatch'):
+                audit.check_declarations_record(bad2, 2106)
+
     def test_numbers(self):
         self.assertEqual(comb(31, 8), 7888725)
         for n, value in [(33, 8031231), (34, 10267479), (35, 13017520), (36, 16376184)]:

@@ -26,8 +26,8 @@ def require(ok, msg):
 
 def check_docs(home):
     # The third-party notices preserve the original upstream layout.
-    for rel in ['README.md', 'REVIEW.md', 'paper/README.md', 'proof/README.md',
-                'proof/finite/README.md']:
+    for rel in ['README.md', 'REVIEW.md', 'VERIFYING.md', 'paper/README.md',
+                'proof/README.md', 'proof/finite/README.md']:
         doc = home / rel
         for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
             if '://' in link or link.startswith('#'):
@@ -42,6 +42,8 @@ def check_docs(home):
 def verify(home, args):
     check_docs(home)
     subprocess.run(PYTHON + ["scripts/check_paper.py"], check=True, cwd=home)
+    subprocess.run(PYTHON + ["paper/structural/check.py"], check=True, cwd=home)
+    subprocess.run(PYTHON + ["ci/lean_ci.py", "plan"], check=True, cwd=home)
     proof = home / 'proof'
     inventory = {line.split('  ', 1)[1] for line in (proof / 'SHA256SUMS').read_text().splitlines()}
     actual = {f.relative_to(proof).as_posix() for f in proof.rglob('*') if f.is_file()}
