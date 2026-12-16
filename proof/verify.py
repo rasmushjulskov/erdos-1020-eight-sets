@@ -11,8 +11,8 @@ import resource
 from pathlib import Path
 import subprocess
 import sys
-import time
 import tempfile
+import time
 
 sys.dont_write_bytecode = True
 from tools.integrity import (  # noqa: E402
@@ -163,6 +163,7 @@ def rebuild(args):
         write_json(receipt, entry)
         return key, secs
 
+    reused_builds, reused_replays = len(built), len(replayed)
     print(f'Checking {target} with {len(order)} modules, {len(built)} compiled and '
           f'{len(replayed)} replayed at start. Work directory {work}', flush=True)
     active, busy = {}, set()
@@ -208,7 +209,9 @@ def rebuild(args):
     if args.fresh:
         _, secs = verify(target, 'fresh')
         print(f'Fresh kernel replay passed for {target} in {secs}s.', flush=True)
-    print(f'Passed {target}. Compiled and replayed all {len(order)} modules in this target.')
+    print(f'Passed {target}. Validated {len(order)} modules. '
+          f'This run compiled {len(order)-reused_builds} and replayed {len(order)-reused_replays}. '
+          f'Reused {reused_builds} builds and {reused_replays} replays.')
     print((logs / (target + '.build.txt')).read_text(), end='')
 
 def main():
