@@ -58,17 +58,19 @@
 
 #align(center)[
   #small[Extremal set theory #h(9pt) · #h(9pt) Erdős problem 1020]
-  #v(10pt)
+  #v(8pt)
   #text(size: 24pt, weight: "bold")[Eight-sets with no four\ pairwise disjoint members]
   #v(4pt)
-  #text(size: 12.25pt)[Rasmus Hjulskov]
+  #text(size: 12pt)[Rasmus Hjulskov #h(7pt) · #h(7pt) 16 December 2026]
+  #v(2pt)
+  #text(size: 9.8pt)[#link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[`https://github.com/rasmushjulskov/erdos-1020-eight-sets`]]
 ]
 #v(6pt)
 #block(inset: (x: 13pt))[
   #set text(size: 10.8pt)
   #thm[Abstract.] At 33 points the family of all eight-sets meeting a fixed triple has 8,031,231 members. We prove that any family with no four pairwise disjoint members and no covering triple has at most 8,030,757 members. The proof combines six finite certificates with theorems on six- and seven-sets. This determines the unrestricted maximum and all equality cases for every ground-set size. A second argument determines the maximum subject to the covering restriction, with equality cases, for $n >= 36$. We also count labelled families near the maximum. The accompanying Lean development includes the finite inequalities and the lower-rank inputs.
 ]
-#v(14pt)
+#v(10pt)
 = 1. The maximum and the gap
 Write $[n]=\{1,dots,n\}$ and $bc([n],r)$ for its $r$-element subsets. A family $F subset.eq bc([n],r)$ is _admissible_ if no four of its members are pairwise disjoint. A _cover_ meets every member. For a triple $T subset.eq [n]$ define
 $ S_(r)(T) = \{A in bc([n],r) : A inter T != emptyset\}, quad
@@ -411,7 +413,7 @@ For five-sets with no four pairwise disjoint members, Jung~#link(<jung>)[\[8\]] 
 Two recent preprints prove the conjecture in broad ranges. Iarovikova et al.~#link(<iar>)[\[10\]] treat all uniformities and matching sizes once $n$ exceeds an absolute constant. Wen and Lv~#link(<wl>)[\[11\]] treat all matching numbers above an absolute constant. Neither abstract gives a value for its constant, so we do not know whether either range includes matching number three with $33<=n<=52$.
 
 == Draft status
-OpenAI Codex assisted with the proof development, computations, formalization, tests and preparation of this manuscript. This preprint has not undergone external peer review. No claim of historical priority is made. The result concerns one uniformity and one forbidden matching size. See the #link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[proof repository] for the source and checks.
+OpenAI Codex assisted with the proof development, computations, formalization, tests and preparation of this manuscript. This preprint has not undergone external peer review. No claim of historical priority is made. The result concerns one uniformity and one forbidden matching size. The Lean proofs, finite certificates and verification scripts are available at #link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[`https://github.com/rasmushjulskov/erdos-1020-eight-sets`].
 
 == References
 #let entry(n, body) = block(above: 10pt, below: 0pt)[

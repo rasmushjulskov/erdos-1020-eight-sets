@@ -35,10 +35,12 @@
 }
 #align(center)[
   #small[Extremal set theory #h(9pt) · #h(9pt) Partial argument]
-  #v(9pt)
+  #v(8pt)
   #text(size: 23pt, weight: "bold")[Two obstructions to a large\ uncovered family on 33 points]
   #v(4pt)
-  #text(size: 12.65pt)[Rasmus Hjulskov]
+  #text(size: 12pt)[Rasmus Hjulskov #h(7pt) · #h(7pt) 16 December 2026]
+  #v(2pt)
+  #text(size: 9.8pt)[#link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[`https://github.com/rasmushjulskov/erdos-1020-eight-sets`]]
 ]
 #v(6pt)
 A family $F subset.eq bc([33],8)$ is _admissible_ if no four members are pairwise disjoint. It is _uncovered_ if no three points meet all members. The family of all eight-sets meeting a given triple has size
