@@ -1,6 +1,6 @@
 # Review copy for the eight-set result
 
-This is a private draft prepared on 16 December 2026. A local Git commit identifies the sources. The ZIP filename contains its first twelve hexadecimal characters. Public release, authorship, the license for original work and any novelty claim remain undecided.
+This is a private draft prepared on 16 December 2026. A local Git commit identifies the sources. The ZIP filename contains its first twelve hexadecimal characters. Original software and Lean proofs are licensed under [MIT](LICENSE) and original manuscripts and data under [CC BY 4.0](LICENSE-DATA) (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Public release and external peer review remain pending.
 
 ## Checks included in the repository
 

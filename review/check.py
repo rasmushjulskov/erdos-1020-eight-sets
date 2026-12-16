@@ -82,6 +82,7 @@ def check_docs_links() -> None:
         'README.md',
         'REVIEW.md',
         'VERIFYING.md',
+        'THIRD-PARTY-NOTICES.md',
         'paper/README.md',
         'proof/README.md',
         'proof/finite/README.md',

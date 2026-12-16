@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these proofs, certificates or manuscripts, please cite this work and the upstream dependencies listed in THIRD-PARTY-NOTICES.md."
+type: software
+title: "Eight-sets without four pairwise disjoint members (Erdős Problem #1020, r = 8, k = 4)"
+authors:
+  - family-names: Hjulskov
+    given-names: Rasmus
+repository-code: "https://github.com/rasmushjulskov/erdos-1020-eight-sets"
+date-released: "2026-12-16"
+license: MIT
+keywords:
+  - erdos-matching-conjecture
+  - erdos-1020
+  - extremal-set-theory
+  - hypergraphs
+  - lean4
+  - formal-verification
+abstract: >-
+  Machine-checked Lean 4 proof, finite integer certificates and companion
+  manuscripts settling the eight-uniform case with matching number at most
+  three (r = 8, k = 4) of the Erdős Matching Conjecture (Erdős Problem #1020)
+  for every ground-set size n, with complete equality classification, the
+  restricted covering problem for n >= 36, labelled family counts, and
+  improved higher-rank Lean bounds for ranks 9 through 38.
