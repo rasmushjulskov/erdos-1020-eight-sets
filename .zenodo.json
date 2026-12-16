@@ -48,6 +48,21 @@
       "identifier": "arXiv:2612.17085",
       "relation": "references",
       "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.25082789",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.23446",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.23585",
+      "relation": "references",
+      "scheme": "arxiv"
     }
   ],
   "language": "eng",

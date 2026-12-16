@@ -1,6 +1,6 @@
 #set document(title: "Eight-sets with no four pairwise disjoint members",
   description: "The eight-uniform case of Erdős problem 1020 with matching number at most three. Preprint. External peer review pending.",
-  date: none)
+  author: "Rasmus Hjulskov", date: none)
 #let ink = rgb("#15232b")
 #let accent = rgb("#155364")
 #let quiet = rgb("#465e69")
@@ -58,15 +58,19 @@
 
 #align(center)[
   #small[Extremal set theory #h(9pt) · #h(9pt) Erdős problem 1020]
-  #v(10pt)
+  #v(8pt)
   #text(size: 24pt, weight: "bold")[Eight-sets with no four\ pairwise disjoint members]
+  #v(4pt)
+  #text(size: 12pt)[Rasmus Hjulskov #h(7pt) · #h(7pt) 16 December 2026]
+  #v(2pt)
+  #text(size: 9.8pt)[#link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[`https://github.com/rasmushjulskov/erdos-1020-eight-sets`]]
 ]
 #v(6pt)
 #block(inset: (x: 13pt))[
   #set text(size: 10.8pt)
   #thm[Abstract.] At 33 points the family of all eight-sets meeting a fixed triple has 8,031,231 members. We prove that any family with no four pairwise disjoint members and no covering triple has at most 8,030,757 members. The proof combines six finite certificates with theorems on six- and seven-sets. This determines the unrestricted maximum and all equality cases for every ground-set size. A second argument determines the maximum subject to the covering restriction, with equality cases, for $n >= 36$. We also count labelled families near the maximum. The accompanying Lean development includes the finite inequalities and the lower-rank inputs.
 ]
-#v(14pt)
+#v(10pt)
 = 1. The maximum and the gap
 Write $[n]=\{1,dots,n\}$ and $bc([n],r)$ for its $r$-element subsets. A family $F subset.eq bc([n],r)$ is _admissible_ if no four of its members are pairwise disjoint. A _cover_ meets every member. For a triple $T subset.eq [n]$ define
 $ S_(r)(T) = \{A in bc([n],r) : A inter T != emptyset\}, quad
@@ -106,7 +110,7 @@ The first upper bound uses all eight-sets on 31 points, an uncovered family sinc
 == Relation to earlier work
 Erdős~#link(<erd>)[\[1\]] used the smallest size forcing a matching, one more than the maximum here. His formula (9) gives the two candidates. Frankl’s Theorem 1.1~#link(<fra>)[\[3\]] gives the star bound for $n >= (2 dot 3+1)8-3=53$. The family $H$ is the construction of Frankl and Kupavskii~#link(<fk>)[\[4\]], equation (20). Their Conjecture 3 assumes matching number exactly three. Theorem 3 implies its inequality for uniformity eight, $s=3$ and $n>=36$, and also covers smaller matching numbers.
 
-The argument builds on the lower-rank proofs of Javi Lopez~#link(<lop>)[\[5\]]. Sections 3–9 give the ordinary theorem, with the finite step isolated in Sections 4–8. Sections 10–13 prove Theorem 3 and the labelled counts. Section 14 identifies the formal inputs and the parts specific to this proof.
+The argument builds on the lower-rank proofs of Javi Lopez~#link(<lop>)[\[5\]]. Sections 3–9 give the ordinary theorem, with the finite step isolated in Sections 4–8. Sections 10–13 prove Theorem 3 and the labelled counts. Section 14 identifies the formal inputs and the parts specific to this proof. Section 15 credits earlier work on five-sets~#link(<jung>)[\[8, 9\]] and discusses recent general results~#link(<iar>)[\[10, 11\]].
 
 #sec(3, [Reduction to 33 points])
 == Partitions at the boundary
@@ -345,7 +349,7 @@ $ z_0+z_1+z_2 >= 1, quad 3z_1 >= 1. $
 Multiply by $46 thin 512$ and $13 thin 566$. The coefficients are at most the three class sizes $3bc(6,i)bc(20,5-i)$, namely $46 thin 512$, $87 thin 210$ and $51 thin 300$. Thus at least $60 thin 078$ link sets are missing.
 
 == Starting values and iteration
-Use the bounds of Lopez~#link(<lop>)[\[5\]] for shifted families with an exterior, namely a deficit of at least $A_(r)(n)-1$ at rank three for $n>=16$ and rank four for $n>=20$. At $(20,4)$ this gives $d=67$. At $(21,5)$ and $(29,7)$ use the ordinary bound, at $(25,6)$ the deficit 1,540, and at $(33,8)$ Lemma 4. The table gives successive $d$ values, starting at $n_0$. Use the three-point step except where specified below.
+Use the bounds of Lopez~#link(<lop>)[\[5\]] for shifted families with an exterior, namely a deficit of at least $A_(r)(n)-1$ at rank three for $n>=16$ and rank four for $n>=20$. At $(20,4)$ this gives $d=67$. At $(21,5)$, a case settled earlier by Jung~#link(<jung>)[\[8\]], and at $(29,7)$ use the ordinary bound, at $(25,6)$ the deficit 1,540, and at $(33,8)$ Lemma 4. The table gives successive $d$ values, starting at $n_0$. Use the three-point step except where specified below.
 #tab((.5fr,.6fr,5.7fr),
  [Rank], [$n_0$], [Values of $d$ for consecutive $n$],
  [4], [20], [67],
@@ -403,14 +407,19 @@ The formal development uses Lean 4.34.1. The source inventory in `proof/MODULES.
 
 The separate recount in `proof/finite` starts with six compressed lists and a table of local draws. It uses the lower-rank bounds as inputs. `profiles.py` indexes the profiles and recipes. `recount.cpp` enumerates the eight-sets, the 1,428 partial-profile queries and the 515,459,440 inputs across all 1,012 lift recipes. `sums.py` checks the local distributions, shadows and signed sums in exact arithmetic. The lists encode first-mark lifts by `R`, `H`, `I` (one group, shared marks, separate marks), multiple triggers by `M`, `D` (one or two groups), and variation by `V`, `W`. This recount shares the certificate data. Its output is unnecessary for Lean.
 
+== Five-sets and recent general results
+For five-sets with no four pairwise disjoint members, Jung~#link(<jung>)[\[8\]] earlier determined the ordinary maximum and the maximum without a covering triple. Lopez also credits two contributions by jaredsaintaubin to Open Math Agents~#link(<oma>)[\[9\]] for the ordinary five-set bound. Section 12 uses that bound at 21 points, in the form proved again by Lopez.
+
+Two recent preprints prove the conjecture in broad ranges. Iarovikova et al.~#link(<iar>)[\[10\]] treat all uniformities and matching sizes once $n$ exceeds an absolute constant. Wen and Lv~#link(<wl>)[\[11\]] treat all matching numbers above an absolute constant. Neither abstract gives a value for its constant, so we do not know whether either range includes matching number three with $33<=n<=52$.
+
 == Draft status
-OpenAI Codex assisted with the proof development, computations, formalization, tests and preparation of this manuscript. This preprint has not undergone external peer review. No authorship or priority claim is made. The result concerns one uniformity and one forbidden matching size. See the #link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[proof repository] for the source and checks.
+OpenAI Codex assisted with the proof development, computations, formalization, tests and preparation of this manuscript. This preprint has not undergone external peer review. No claim of historical priority is made. The result concerns one uniformity and one forbidden matching size. The Lean proofs, finite certificates and verification scripts are available at #link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[`https://github.com/rasmushjulskov/erdos-1020-eight-sets`].
 
 == References
 #let entry(n, body) = block(above: 10pt, below: 0pt)[
   #set text(size: 11.3pt)
   #set par(justify: false, leading: .54em)
-  #grid(columns: (19pt,1fr), [\[#n\]], body)
+  #grid(columns: (24pt,1fr), [\[#n\]], body)
 ]
 #entry(1)[P. Erdős. #link("https://www.renyi.hu/~p_erdos/1965-01.pdf")[_A problem on independent $r$-tuples._] Ann. Univ. Sci. Budapest. Eötvös Sect. Math. *8* (1965), 93–95. See (9) on p. 95.] <erd>
 #entry(2)[D. J. Kleitman. #link("https://doi.org/10.1016/S0021-9800(68)80050-X")[_Maximal number of subsets of a finite set no $k$ of which are pairwise disjoint._] J. Combin. Theory *5* (1968), 157–163.] <kle>
@@ -419,3 +428,7 @@ OpenAI Codex assisted with the proof development, computations, formalization, t
 #entry(5)[J. Lopez. #link(lp + "paper.pdf")[_Six- and seven-sets with no four pairwise disjoint members._] Manuscript and #link(lp + "README.md")[Lean sources], version 1.0.0 (2026), revision `cecc1105fd6f`. See #link(lp + "formal/Puntos25.lean")[the 25-point theorem] and the #link(lp + "additional/PresentResult.lean")[present] and #link(lp + "additional/AbsentResult.lean")[absent] cases at 29.] <lop>
 #entry(6)[D.-A. Bence-Muk. #link("https://arxiv.org/abs/2612.17085v1")[_The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases $r=4,5$ and $6$._] arXiv:2612.17085v1 (2026). #link(bm + "lean/LeanVerifier/Solved/Erdos1020R4K3.lean")[Compression code], revision `ba22d9910ec2`.] <bmref>
 #entry(7)[The Formal Conjectures Authors. #link(fc + "FormalConjectures/ErdosProblems/1020.lean")[_Erdős Problem 1020_] and #link(fc + "FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean")[_finite hypergraph definitions_]. Google DeepMind, Formal Conjectures, revision `9097e2f90e66` (2026).] <fcdef>
+#entry(8)[H. C. Jung. #link("https://doi.org/10.5281/zenodo.25082789")[_One point past the partition: sharp Erdős matching bounds for five-sets._] Preprint, version 1.0.0, Zenodo (11 December 2026).] <jung>
+#entry(9)[jaredsaintaubin. Contributions to Open Math Agents, pull requests #link("https://github.com/lefttosolve2/open-math-agents/pull/252876")[252876] and #link("https://github.com/lefttosolve2/open-math-agents/pull/253987")[253987] (11 December 2026).] <oma>
+#entry(10)[E. Iarovikova, M. Koshelev, A. Kupavskii, F. Noskov, Y. Shubin, G. Sokolov, N. Terekhov and A. Tian. #link("https://arxiv.org/abs/2612.23446v1")[_The Erdős matching conjecture for large $n$._] arXiv:2612.23446v1 (2026), Theorem 1.] <iar>
+#entry(11)[J. Wen and B. Lv. #link("https://arxiv.org/abs/2612.23585v1")[_The Erdős matching theorem for large $s$._] arXiv:2612.23585v1 (2026), Theorem 1.1.] <wl>

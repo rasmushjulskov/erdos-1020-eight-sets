@@ -27,7 +27,7 @@ print("Rebuilt PDF matches the checked-in copy byte for byte")
 PY
 ```
 
-To regenerate the file after editing the source, run the following command and inspect the resulting pages. The reference copy has 16 A4 pages. The worked projection continues Section 7 on page 8.
+To regenerate the file after editing the source, run the following command and inspect the resulting pages. The reference copy has 17 A4 pages. The worked projection continues Section 7 on page 8.
 
 ```sh
 paper/.venv/bin/python -B - <<'PY'
