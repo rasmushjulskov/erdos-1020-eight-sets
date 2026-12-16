@@ -1,0 +1,12 @@
+Preparing the 18,729 profiles and all lift instructions.
+Enumerating the sets in each projection.
+Counted 1012 lifts, 515459440 inputs, 1428 partial queries
+Checking the six inequalities with exact rational arithmetic.
+23 shadow spaces, 3800 filters and 3800 ideals passed
+data/P1-high.gz T 585578350112481626 J 897767274234667 upper 8019394 gap 11837 rows 81766
+data/P1-low.gz T 586520208307193707 J -240286103091888 upper 8021356 gap 9875 rows 82527
+data/Q0-high.gz T 553425446482881955 J 32013881505405349 upper 8029762 gap 1469 rows 91667
+data/Q0-low.gz T 9942670915030803222 J -9357087321712702335 upper 8028320 gap 2911 rows 89085
+data/Q1-high.gz T 560559061995324320 J 25979920294236149 upper 8018766 gap 12465 rows 84804
+data/Q1-low.gz T 559977775953315720 J 25362115739920037 upper 8030757 gap 474 rows 82977
+All six leaves pass. Local block cache CacheInfo(hits=700597, misses=312, maxsize=None, currsize=312) anchor cache CacheInfo(hits=192429, misses=269, maxsize=None, currsize=269)

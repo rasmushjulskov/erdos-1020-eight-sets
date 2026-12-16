@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.olean
+*.olean.*
+*.ilean
+.lake/
+.venv/
+.verify/
+mathlib4/
+.work/
+/dist/
