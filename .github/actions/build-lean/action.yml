@@ -22,7 +22,18 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Install pinned Lean and Mathlib modules
+    # Cache only the pinned upstream Lean toolchain and Mathlib checkout (never
+    # any project .olean files). ci/install-lean.sh and ci/lean_ci.py still
+    # strictly verify the Lean commit, Mathlib HEAD and clean git status.
+    - name: Restore pinned Lean/Mathlib cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.elan
+          ${{ runner.temp }}/mathlib4
+        key: lean-mathlib-${{ runner.os }}-${{ hashFiles('proof/lean-toolchain', 'proof/MathlibModules.txt') }}-d13f23b723b8
+
+    - name: Install or verify pinned Lean and Mathlib modules
       shell: bash
       run: bash ci/install-lean.sh "${{ runner.temp }}/mathlib4"
 
@@ -77,7 +88,7 @@ runs:
         name: objects-${{ inputs.group }}
         path: ${{ runner.temp }}/outgoing/
         if-no-files-found: error
-        compression-level: 0
+        compression-level: 6
         retention-days: 1
 
     - name: Upload final verification report (fresh replay, axioms, negative controls)
@@ -87,4 +98,5 @@ runs:
         name: verification-report
         path: ${{ runner.temp }}/outgoing/
         if-no-files-found: error
+        compression-level: 6
         retention-days: 90

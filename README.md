@@ -16,6 +16,17 @@ At **33 points** the maximum is **8,031,231**. If no triple meets every member, 
 
 At **36 points and above**, the exact maximum under the additional restriction that no triple meets every member is C(n,8) − C(n−3,8) + 1 − C(n−11,7). The [formal classification](proof/src/ExactStatement.lean) also describes the maximizing families under this restriction.
 
+## Crossover and classical bounds
+
+For eight-sets with matching number at most s = 3 (no four pairwise disjoint members), the clique size is K = C(31,8) = 7,888,725 and the triple-star size is B(n) = C(n,8) − C(n−3,8). At n = 32, B(32) = 6,226,155 < K; at n = 33, B(33) = 8,031,231 exceeds K by 142,506 and stays ahead thereafter.
+
+| Problem (r = 8, k = 4) | Previously covered classical range | Range settled here |
+| --- | --- | --- |
+| Unrestricted maximum & equality | n = 32 (Kleitman 1968; uniqueness Frankl 1987); n ≥ 53 (Frankl 2013, 7r − 3) | **33 ≤ n ≤ 52** (closes all n) |
+| Uncovered maximum & equality (no 3-point cover) | n ≥ 224 (Frankl–Kupavskii 2018, (s + max{25, 2s+2})r for ν = 3) | **36 ≤ n ≤ 223** (plus equality, ν ≤ 3 & counts; bounds at 33–35) |
+
+Recent asymptotic breakthroughs (including Iarovikova et al., arXiv:2612.23446, and Wen–Lv, arXiv:2612.23585) require n ≥ n₀ or large matching number s and do not reach s = 3 at these ground-set sizes.
+
 ## Additional higher-rank theorems in Lean
 
 Beyond the eight-set manuscript, the compiled Lean development ([ExactStatement.lean](proof/src/ExactStatement.lean), [FourCases.lean](proof/src/FourCases.lean), [HigherCases.lean](proof/src/HigherCases.lean)) also establishes k = 4 results for higher uniformities using only the standard axioms:

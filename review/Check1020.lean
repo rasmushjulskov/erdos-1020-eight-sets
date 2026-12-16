@@ -14,6 +14,7 @@ theorem check_1020 (r : ℕ) (hr : 3 ≤ r) (n k : ℕ) (hk : 0 < k)
     (hrk : r * k - 1 ≤ n) (size : r = 8) (forbidden : k = 4) :
     f n r k = max ((r * k - 1).choose r)
       (n.choose r - (n - k + 1).choose r) := by
+  let _ := (hr, hk)
   rcases size with rfl
   rcases forbidden with rfl
   exact erdos_1020_8_4 n hrk
@@ -22,6 +23,7 @@ theorem check_1020_through_eight (r : ℕ) (hr : 3 ≤ r) (hhi : r ≤ 8)
     (n k : ℕ) (hk : 0 < k) (hrk : r * k - 1 ≤ n) (forbidden : k = 4) :
     f n r k = max ((r * k - 1).choose r)
       (n.choose r - (n - k + 1).choose r) := by
+  let _ := hk
   rcases forbidden with rfl
   exact four_through_eight r n hr hhi hrk
 

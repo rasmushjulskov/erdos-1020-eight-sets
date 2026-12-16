@@ -2,6 +2,8 @@
 
 [Read the private draft](main.pdf) or open the [Typst source](main.typ). The paper treats uniformity eight and a forbidden matching of size four. The restricted maximum is exact for at least 36 points. Section 2 gives the bounds proved for 33, 34 and 35 points.
 
+A separate partial research note in [structural/note.pdf](structural/note.pdf) ([Typst source](structural/note.typ), exact-rational checker [structural/check.py](structural/check.py)) derives certificate-free structural obstructions on 33 points.
+
 ## Reproduce the PDF
 
 Run the commands from the repository root. The reference build used Python 3.12 and the `typst` Python package at version 0.15.2. The embedded compiler identifies itself as Typst 0.15.1 in the PDF metadata. The build uses bundled fonts, a fixed timestamp and no external Typst packages.
