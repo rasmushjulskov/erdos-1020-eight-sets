@@ -1,6 +1,6 @@
 # Review copy for the eight-set result
 
-This is a private draft prepared on 16 December 2026. A local Git commit identifies the sources. The ZIP filename contains its first twelve hexadecimal characters. Original software and Lean proofs are licensed under [MIT](LICENSE) and original manuscripts and data under [CC BY 4.0](LICENSE-DATA) (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Public release and external peer review remain pending.
+This preprint was prepared on 16 December 2026. The Git commit identifies the sources. The ZIP filename contains its first twelve hexadecimal characters. Original software and Lean proofs are licensed under [MIT](LICENSE) and original manuscripts and data under [CC BY 4.0](LICENSE-DATA) (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). External peer review remains pending.
 
 ## Checks included in the repository
 
@@ -35,7 +35,7 @@ The last command needs a C++17 compiler. The [proof guide](proof/README.md) expl
 python3 -B proof/verify.py --check --require-fresh-record
 ```
 
-## Make a private release candidate
+## Build a local review archive
 
 Use a clean Git checkout for packaging. No remote or GitHub account is required. This command archives the current commit into a temporary directory, extracts it, checks the documents, manifest, proof records, paper arithmetic and regression tests, then runs the full integer recount. It compares the result byte for byte with the recorded output. Only a passing archive and its SHA-256 file move to `dist/`.
 

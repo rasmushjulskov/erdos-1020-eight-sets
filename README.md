@@ -1,6 +1,6 @@
 # Eight-sets without four pairwise disjoint members
 
-**Private research draft · Erdős matching conjecture, r = 8 and k = 4**
+**Preprint · External peer review pending · Erdős matching conjecture, r = 8 and k = 4**
 
 [Read the paper](paper/main.pdf) · [Structural note](paper/structural/note.pdf) · [Lean statements](proof/src/ExactStatement.lean) · [Verification guide](VERIFYING.md) · [Proof build guide](proof/README.md) · [Release checks](REVIEW.md)
 
