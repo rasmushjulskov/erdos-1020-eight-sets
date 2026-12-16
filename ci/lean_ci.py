@@ -433,6 +433,35 @@ def _run_extra_checks(
                         require(f"'{decl}' depends on axioms:" in text, f'Missing {decl} report')
         summary['check_1020'] = {'status': 0}
 
+    # 4b. Paper reader checks (paper/CheckPaper.lean)
+    check_paper = REPO / 'paper/CheckPaper.lean'
+    if check_paper.is_file():
+        print('Compiling and replaying paper/CheckPaper.lean...', flush=True)
+        with tempfile.TemporaryDirectory(prefix='check-paper-') as tmp:
+            p_env = dict(env, LEAN_PATH=tmp + os.pathsep + env['LEAN_PATH'])
+            obj = Path(tmp) / 'CheckPaper.olean'
+            for phase, cmd in [
+                ('build', [lean, '-j1', '-M5500', '-s131072', '-o', str(obj), 'CheckPaper.lean']),
+                ('replay', [checker, '-v', 'CheckPaper']),
+            ]:
+                res = subprocess.run(
+                    cmd, cwd=check_paper.parent, env=p_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+                )
+                (logs_dir / f'CheckPaper.{phase}.txt').write_bytes(res.stdout)
+                require(res.returncode == 0, f'CheckPaper {phase} failed')
+                check_log('CheckPaper', phase, res.stdout)
+                if phase == 'build':
+                    text = res.stdout.decode()
+                    for decl in (
+                        'PaperChecks.rows',
+                        'PaperChecks.limiting_branch',
+                        'PaperChecks.lemma_four',
+                        'PaperChecks.theorem_two',
+                        'PaperChecks.deficit_table',
+                    ):
+                        require(f"'{decl}' depends on axioms:" in text, f'Missing {decl} report')
+        summary['check_paper'] = {'status': 0}
+
     # 5. Independent upstream Stranger's Challenge (bypasses FCDefinitions.lean)
     challenge = REPO / 'scripts/upstream_challenge.py'
     if challenge.is_file():

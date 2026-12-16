@@ -84,6 +84,7 @@ def check_docs_links() -> None:
         'VERIFYING.md',
         'THIRD-PARTY-NOTICES.md',
         'paper/README.md',
+        'paper/REVIEW.md',
         'proof/README.md',
         'proof/finite/README.md',
     ]:
@@ -107,6 +108,7 @@ def main() -> None:
     run(PYTHON + ['proof/verify.py', '--check'])
     run(PYTHON + ['proof/tests/test_verifier.py'])
     run(PYTHON + ['scripts/check_paper.py'])
+    run(PYTHON + ['paper/check_projection.py'])
     run(PYTHON + ['paper/structural/check.py'])
     check_workflow_matches_plan()
     check_higher_ranks_table()

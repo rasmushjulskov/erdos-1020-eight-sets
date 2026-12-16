@@ -26,7 +26,8 @@ def require(ok, msg):
 
 def check_docs(home):
     # The third-party notices preserve the original upstream layout.
-    for rel in ['README.md', 'REVIEW.md', 'VERIFYING.md', 'paper/README.md',
+    for rel in ['README.md', 'REVIEW.md', 'VERIFYING.md', 'THIRD-PARTY-NOTICES.md',
+                'paper/README.md', 'paper/REVIEW.md',
                 'proof/README.md', 'proof/finite/README.md']:
         doc = home / rel
         for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
@@ -42,6 +43,7 @@ def check_docs(home):
 def verify(home, args):
     check_docs(home)
     subprocess.run(PYTHON + ["scripts/check_paper.py"], check=True, cwd=home)
+    subprocess.run(PYTHON + ["paper/check_projection.py"], check=True, cwd=home)
     subprocess.run(PYTHON + ["paper/structural/check.py"], check=True, cwd=home)
     subprocess.run(PYTHON + ["ci/lean_ci.py", "plan"], check=True, cwd=home)
     proof = home / 'proof'

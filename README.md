@@ -2,7 +2,7 @@
 
 **Preprint · External peer review pending · Erdős matching conjecture, r = 8 and k = 4**
 
-[Read the paper](paper/main.pdf) · [Structural note](paper/structural/note.pdf) · [Lean statements](proof/src/ExactStatement.lean) · [Verification guide](VERIFYING.md) · [Proof build guide](proof/README.md) · [Release checks](REVIEW.md)
+[Read the paper](paper/main.pdf) · [Reading guide](paper/REVIEW.md) · [Structural note](paper/structural/note.pdf) · [Lean statements](proof/src/ExactStatement.lean) · [Verification guide](VERIFYING.md) · [Proof build guide](proof/README.md) · [Release checks](REVIEW.md)
 
 Let a family consist of distinct eight-element subsets of an n-element set. Suppose it contains no four pairwise disjoint members. The table gives its largest possible size and every family attaining that size. Here C(n,r) is the binomial coefficient.
 
