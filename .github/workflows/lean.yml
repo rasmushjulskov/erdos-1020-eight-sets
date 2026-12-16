@@ -1,9 +1,16 @@
 name: Lean proof verification (from source)
-# Full from-source build, per-module replay, fresh empty-environment replay,
-# Formal Conjectures bridge check and negative boundary controls.
+# Full from-source build, per-module replay, Formal Conjectures bridge check
+# and negative boundary controls. The empty-environment replay of the whole
+# import graph is a separate opt-in job: it is a single process expected to
+# exceed the 6-hour limit that GitHub places on jobs on its own runners.
 # Trigger manually from the Actions tab on the published commit/branch.
 on:
   workflow_dispatch:
+    inputs:
+      fresh_runner:
+        description: Self-hosted runner label for the empty-environment replay (blank skips it)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -204,7 +211,7 @@ jobs:
           download_pattern: objects-eight-*
 
   report:
-    name: Assemble final proofs, fresh empty-environment replay & negative controls
+    name: Assemble final proofs, statement bridges & negative controls
     needs: [seven-wave, six-part2, six-part3, eight-higher]
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -222,15 +229,27 @@ jobs:
           {
             echo "## Lean from-source verification summary"
             echo ""
-            echo "All 2,106 local modules compiled and individually replayed from source in one run, followed by an empty-environment \`leanchecker --fresh -v ExactStatement\` replay, Formal Conjectures bridge check (\`review/Check1020.lean\`), and tampered-boundary negative controls."
+            echo "All 2,106 local modules compiled and individually replayed from source in one run, followed by the Formal Conjectures bridge check (\`review/Check1020.lean\`), and tampered-boundary negative controls."
             echo ""
-            echo "### Fresh replay output"
-            echo '```text'
-            cat "${{ runner.temp }}/outgoing/logs/ExactStatement.fresh.txt"
-            echo '```'
+            echo "The empty-environment \`leanchecker --fresh -v ExactStatement\` replay is not part of this job. See the separate fresh-replay job, which is skipped unless a runner is named."
             echo ""
             echo "### Formal Conjectures bridge (Check1020)"
             echo '```text'
             cat "${{ runner.temp }}/outgoing/logs/Check1020.build.txt"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  fresh-replay:
+    name: Fresh empty-environment replay (opt-in)
+    needs: report
+    if: inputs.fresh_runner != ''
+    runs-on: ${{ inputs.fresh_runner || 'ubuntu-24.04' }}
+    timeout-minutes: 2880
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: fresh-replay
+          download_pattern: '*objects*'

@@ -2,7 +2,7 @@ name: Build and replay one Lean shard
 description: Compile assigned Lean modules from source, replay each with leanchecker, and publish run-local objects.
 inputs:
   group:
-    description: Shard name defined in ci/lean_ci.py
+    description: Shard name defined in ci/lean_ci.py, or fresh-replay
     required: true
   jobs:
     description: Concurrent single-threaded Lean processes
@@ -75,6 +75,10 @@ runs:
       run: |
         export PATH="$HOME/.elan/bin:$PATH"
         ulimit -s 65536
+        if [[ "$GROUP" == "fresh-replay" ]]; then
+          exec python3 -u -B ci/lean_ci.py fresh --mathlib "${{ runner.temp }}/mathlib4" \
+            --incoming "${{ runner.temp }}/incoming" --out "${{ runner.temp }}/outgoing"
+        fi
         args=(--group "$GROUP" --mathlib "${{ runner.temp }}/mathlib4" --out "${{ runner.temp }}/outgoing" --jobs "$JOBS")
         if [[ "$HAS_INCOMING" == "true" ]]; then
           args+=(--incoming "${{ runner.temp }}/incoming")
@@ -82,7 +86,7 @@ runs:
         python3 -u -B ci/lean_ci.py run "${args[@]}"
 
     - name: Upload shard objects for downstream jobs in this run
-      if: inputs.group != 'report'
+      if: inputs.group != 'report' && inputs.group != 'fresh-replay'
       uses: actions/upload-artifact@v4
       with:
         name: objects-${{ inputs.group }}
@@ -91,12 +95,35 @@ runs:
         compression-level: 6
         retention-days: 1
 
-    - name: Upload final verification report (fresh replay, axioms, negative controls)
+    # Named so that the report job's own objects-* download never matches it.
+    - name: Upload assembled objects for the fresh-replay job
+      if: inputs.group == 'report'
+      uses: actions/upload-artifact@v4
+      with:
+        name: final-objects
+        path: ${{ runner.temp }}/outgoing/
+        if-no-files-found: error
+        compression-level: 6
+        retention-days: 1
+
+    - name: Upload fresh empty-environment replay receipt
+      if: inputs.group == 'fresh-replay'
+      uses: actions/upload-artifact@v4
+      with:
+        name: fresh-replay-report
+        path: ${{ runner.temp }}/outgoing/
+        if-no-files-found: error
+        compression-level: 6
+        retention-days: 90
+
+    - name: Upload final verification report (axioms, statement bridges, negative controls)
       if: inputs.group == 'report'
       uses: actions/upload-artifact@v4
       with:
         name: verification-report
-        path: ${{ runner.temp }}/outgoing/
+        path: |
+          ${{ runner.temp }}/outgoing/
+          !${{ runner.temp }}/outgoing/*.olean
         if-no-files-found: error
         compression-level: 6
         retention-days: 90

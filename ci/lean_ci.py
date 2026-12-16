@@ -345,7 +345,7 @@ def _run_extra_checks(
     mathlib: Path,
     logs_dir: Path,
 ) -> dict:
-    """Run Declarations audit, Claims tests, fresh replay, Check1020 bridge, upstream challenge, and negative controls."""
+    """Run Declarations audit, Claims tests, Check1020 bridge, upstream challenge, and negative controls."""
     summary: dict = {}
 
     # 1. Declaration and proof-term traversal audit
@@ -388,27 +388,8 @@ def _run_extra_checks(
                     require(f"'ReleaseTests.{name}' depends on axioms:" in text, f'Missing {name}')
     summary['claims'] = {'status': 0}
 
-    # 3. Full empty-environment fresh kernel replay of ExactStatement
-    print(f'Running empty-environment fresh replay: leanchecker --fresh -v {ROOT}...', flush=True)
-    t0 = time.monotonic()
-    fresh = subprocess.run(
-        _fresh_cmd(checker, ROOT),
-        cwd=HOME / 'src',
-        env=env,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    fresh_secs = round(time.monotonic() - t0, 3)
-    (logs_dir / f'{ROOT}.fresh.txt').write_bytes(fresh.stdout)
-    require(fresh.returncode == 0, f'Fresh replay of {ROOT} failed')
-    check_log(ROOT, 'fresh', fresh.stdout)
-    print(f'Fresh kernel replay of {ROOT} passed in {fresh_secs}s.', flush=True)
-    summary['fresh_replay'] = {
-        'target': ROOT,
-        'status': 0,
-        'seconds': fresh_secs,
-        'sha256': sha(fresh.stdout),
-    }
+    # 3. The empty-environment replay runs in its own opt-in job (see run_fresh):
+    #    it is expected to exceed the 6-hour limit on GitHub-hosted jobs.
 
     # 4. Formal Conjectures statement bridge (review/Check1020.lean)
     bridge = REPO / 'review/Check1020.lean'
@@ -662,10 +643,60 @@ def run_group(args: argparse.Namespace) -> None:
         (out_dir / 'ci-report.json').write_text(
             json.dumps(final_report, indent=2, sort_keys=True) + '\n'
         )
-        # Keep only human-readable report outputs in outgoing artifact for report job
-        for olean in out_dir.glob('*.olean'):
-            olean.unlink()
-        print(f'SUCCESS: Verified all {len(all_records)} modules from source + fresh replay + negative controls.', flush=True)
+        print(
+            f'SUCCESS: Verified all {len(all_records)} modules from source + statement bridges + '
+            'negative controls. Empty-environment replay is a separate job.',
+            flush=True,
+        )
+
+
+def run_fresh(args: argparse.Namespace) -> None:
+    """Replay ExactStatement and all its imports from an empty environment, using this run's objects."""
+    source_audit()
+    package_audit()
+    work, _ = build_plan()
+    incoming = args.incoming.resolve()
+    out_dir = args.out.resolve()
+    logs_dir = out_dir / 'logs'
+    logs_dir.mkdir(parents=True, exist_ok=True)
+
+    records = _verify_incoming('fresh-replay', set(), list(work), work, incoming)
+    require(set(records) == set(MODULES), f'Incomplete objects: {len(records)} != {len(MODULES)}')
+    env, _, checker, version, mathlib_dirs = _lean_env(args.mathlib.resolve())
+    env['LEAN_PATH'] = os.pathsep.join(map(str, [incoming, *mathlib_dirs]))
+
+    print(f'Running empty-environment fresh replay: leanchecker --fresh -v {ROOT}...', flush=True)
+    log_path = logs_dir / f'{ROOT}.fresh.txt'
+    t0 = time.monotonic()
+    with log_path.open('wb') as f:
+        res = subprocess.run(
+            _fresh_cmd(checker, ROOT), cwd=HOME / 'src', env=env, stdout=f, stderr=subprocess.STDOUT
+        )
+    secs = round(time.monotonic() - t0, 3)
+    output = log_path.read_bytes()
+    if res.returncode != 0:
+        sys.stdout.buffer.write(output)
+        raise RuntimeError(f'Fresh replay of {ROOT} failed (exit {res.returncode})')
+    check_log(ROOT, 'fresh', output)
+    obj_hash = hash_file(incoming / f'{ROOT}.olean')
+    require(obj_hash == records[ROOT]['object'], f'Object changed during fresh replay: {ROOT}')
+    (out_dir / 'fresh-report.json').write_text(
+        json.dumps(
+            {
+                'lean': version,
+                'mathlib': META['mathlib'],
+                'root': ROOT,
+                'object': obj_hash,
+                'seconds': secs,
+                'sha256': sha(output),
+                'status': 0,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + '\n'
+    )
+    print(f'SUCCESS: Fresh kernel replay of {ROOT} passed in {secs}s.', flush=True)
 
 
 def print_plan(as_json: bool) -> None:
@@ -709,9 +740,16 @@ def main() -> None:
     p_run.add_argument('--incoming', type=Path)
     p_run.add_argument('--jobs', type=int, default=2)
 
+    p_fresh = sub.add_parser('fresh', help='replay the full closure from an empty environment')
+    p_fresh.add_argument('--mathlib', type=Path, required=True)
+    p_fresh.add_argument('--incoming', type=Path, required=True)
+    p_fresh.add_argument('--out', type=Path, required=True)
+
     args = parser.parse_args()
     if args.cmd == 'plan':
         print_plan(args.json)
+    elif args.cmd == 'fresh':
+        run_fresh(args)
     else:
         run_group(args)
 

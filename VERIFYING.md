@@ -43,7 +43,9 @@ python3 -B ci/lean_ci.py plan
 
 ## 2. Public From-Source GitHub Actions Verification
 
-To audit a complete clean-room build of all 2,106 Lean modules without running ~47 CPU-hours locally, trigger [`.github/workflows/lean.yml`](.github/workflows/lean.yml) (`workflow_dispatch`) on GitHub Actions. It splits all 2,106 modules into 28 disjoint shards via [ci/lean_ci.py](ci/lean_ci.py), refuses prebuilt project objects, replays every module with `leanchecker -v`, and in the final `report` job runs `proof/tools/Declarations.lean`, `proof/tests/Claims.lean`, an empty-environment `leanchecker --fresh -v ExactStatement` replay, [review/Check1020.lean](review/Check1020.lean), [scripts/upstream_challenge.py](scripts/upstream_challenge.py) (`--run`), and three tampered-boundary negative controls in `review/negative/`.
+To audit a complete clean-room build of all 2,106 Lean modules without running ~47 CPU-hours locally, trigger [`.github/workflows/lean.yml`](.github/workflows/lean.yml) (`workflow_dispatch`) on GitHub Actions. It splits all 2,106 modules into 28 disjoint shards via [ci/lean_ci.py](ci/lean_ci.py), refuses prebuilt project objects, replays every module with `leanchecker -v`, and in the final `report` job runs `proof/tools/Declarations.lean`, `proof/tests/Claims.lean`, [review/Check1020.lean](review/Check1020.lean), [scripts/upstream_challenge.py](scripts/upstream_challenge.py) (`--run`), and three tampered-boundary negative controls in `review/negative/`.
+
+A green run of these jobs means that every module was compiled and replayed against its imports. It does not include the empty-environment `leanchecker --fresh -v ExactStatement` replay. That replay is one single-threaded process, expected to exceed the 6-hour limit on GitHub-hosted jobs, so it has its own `fresh-replay` job that is skipped by default. To run it in the same workflow, enter the label of a self-hosted runner in the `fresh_runner` field when triggering the workflow. GitHub advises against attaching self-hosted runners to public repositories, so do this in a private fork or on a disposable machine. Otherwise run the replay locally as described in section 4.
 
 ---
 

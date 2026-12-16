@@ -25,7 +25,9 @@ For eight-sets with matching number at most s = 3 (no four pairwise disjoint mem
 | Unrestricted maximum & equality | n = 32 (Kleitman 1968; uniqueness Frankl 1987); n ≥ 53 (Frankl 2013, 7r − 3) | **33 ≤ n ≤ 52** (closes all n) |
 | Uncovered maximum & equality (no 3-point cover) | n ≥ 224 (Frankl–Kupavskii 2018, (s + max{25, 2s+2})r for ν = 3) | **36 ≤ n ≤ 223** (plus equality, ν ≤ 3 & counts; bounds at 33–35) |
 
-Recent asymptotic breakthroughs (including Iarovikova et al., arXiv:2612.23446, and Wen–Lv, arXiv:2612.23585) require n ≥ n₀ or large matching number s and do not reach s = 3 at these ground-set sizes.
+Recent asymptotic breakthroughs (including Iarovikova et al., arXiv:2612.23446, and Wen–Lv, arXiv:2612.23585) require n ≥ n₀ or large matching number s and are not known to reach s = 3 at these ground-set sizes: neither abstract gives an explicit constant.
+
+For five-sets (r = 5, k = 4), which the Lean theorem `four_maximum` also covers, the maximum was determined earlier by [Henry Chan Jung](https://doi.org/10.5281/zenodo.25082789) (11 December 2026). López also credits two contributions by jaredsaintaubin to Open Math Agents ([252876](https://github.com/lefttosolve2/open-math-agents/pull/252876), [253987](https://github.com/lefttosolve2/open-math-agents/pull/253987)) for the ordinary bound. The proof here uses López's own Lean proof of that case.
 
 ## Additional higher-rank theorems in Lean
 
@@ -55,7 +57,7 @@ python3 -B scripts/red_team.py
 python3 -B ci/lean_ci.py plan
 ```
 
-To verify all 2,106 Lean modules from source in a single clean GitHub Actions run — including per-module `leanchecker` replay, an empty-environment `leanchecker --fresh -v ExactStatement` replay, the [Formal Conjectures statement bridge](review/Check1020.lean), and the [tampered-boundary negative controls](review/negative/tamper_33.lean) — trigger [the Lean verification workflow](.github/workflows/lean.yml) (`workflow_dispatch`). For local builds, follow the [Lean instructions](proof/README.md#rebuild-the-proof).
+To verify all 2,106 Lean modules from source in a single clean GitHub Actions run — including per-module `leanchecker` replay, the [Formal Conjectures statement bridge](review/Check1020.lean), and the [tampered-boundary negative controls](review/negative/tamper_33.lean) — trigger [the Lean verification workflow](.github/workflows/lean.yml) (`workflow_dispatch`). The empty-environment `leanchecker --fresh -v ExactStatement` replay is a separate opt-in job, because it is expected to exceed the 6-hour limit on GitHub-hosted runners; see [VERIFYING.md](VERIFYING.md#2-public-from-source-github-actions-verification). For local builds, follow the [Lean instructions](proof/README.md#rebuild-the-proof).
 
 ## Scope and credit
 
@@ -63,4 +65,4 @@ This paper covers the eight-set case of [Erdős problem 1020](https://www.erdosp
 
 The proof uses [Javi López’s work](https://github.com/Javilop/erdos-1020-six-sets/tree/cecc1105fd6f865d55176f30244e2793e35e76ed) for six- and seven-sets. The [two rank bounds](proof/src/CertifiedRanks.lean) are proved in this source tree. [The concluding theorem](proof/src/EightSolution.lean) applies them and uses the [Formal Conjectures convention](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1020.lean). See [provenance and licenses](proof/README.md#sources-and-licenses) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Original software and Lean proofs are licensed under [MIT](LICENSE); original manuscripts, documentation and certificate data are licensed under [CC BY 4.0](LICENSE-DATA). Citation metadata are provided in [CITATION.cff](CITATION.cff). OpenAI Codex was used for proof development, computations, formalization, testing and manuscript preparation. External peer review is pending.
+This work is by Rasmus Hjulskov. No claim of historical priority is made. Original software and Lean proofs are licensed under [MIT](LICENSE); original manuscripts, documentation and certificate data are licensed under [CC BY 4.0](LICENSE-DATA). Citation metadata are provided in [CITATION.cff](CITATION.cff). OpenAI Codex was used for proof development, computations, formalization, testing and manuscript preparation. External peer review is pending.
