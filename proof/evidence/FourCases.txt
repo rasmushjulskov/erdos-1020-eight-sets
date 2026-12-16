@@ -1,0 +1,268 @@
+def Erdos1020.FourBounds.Critical : ℕ → Prop :=
+fun r => ∀ (F : Four.Family (4 * r + 1)), Four.Game F r → Four.LargeCover F → Finset.card F ≤ Four.star (4 * r + 1) r
+structure Erdos1020.FourBounds.Obstruction (r : ℕ) (F : Four.Family (4 * r + 1)) : Prop
+number of parameters: 2
+fields:
+  Erdos1020.FourBounds.Obstruction.game : Four.Game F r
+  Erdos1020.FourBounds.Obstruction.size : Finset.card F = Four.star (4 * r + 1) r + 1
+  Erdos1020.FourBounds.Obstruction.uncovered : Four.LargeCover F
+  Erdos1020.FourBounds.Obstruction.deletion_large : Four.star (4 * r) r < Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Obstruction.deletion_small : Finset.card (Four.part F false) ≤ (4 * r - 1).choose r
+  Erdos1020.FourBounds.Obstruction.deletion_uncovered : Four.LargeCover (Four.part F false)
+  Erdos1020.FourBounds.Obstruction.link_large : Four.star (4 * r + 1) r <
+      (4 * r - 1).choose r + Finset.card (Four.part F true)
+  Erdos1020.FourBounds.Obstruction.link_small : Finset.card (Four.part F true) ≤ Four.star (4 * r) (r - 1)
+  Erdos1020.FourBounds.Obstruction.mixed : ∀ e ∈ Four.part F false,
+      Erdos1020.FourBounds.AvoidsThree (Four.part F true) e
+constructor:
+  Erdos1020.FourBounds.Obstruction.mk {r : ℕ} {F : Four.Family (4 * r + 1)} (game : Four.Game F r)
+    (size : Finset.card F = Four.star (4 * r + 1) r + 1) (uncovered : Four.LargeCover F)
+    (deletion_large : Four.star (4 * r) r < Finset.card (Four.part F false))
+    (deletion_small : Finset.card (Four.part F false) ≤ (4 * r - 1).choose r)
+    (deletion_uncovered : Four.LargeCover (Four.part F false))
+    (link_large : Four.star (4 * r + 1) r < (4 * r - 1).choose r + Finset.card (Four.part F true))
+    (link_small : Finset.card (Four.part F true) ≤ Four.star (4 * r) (r - 1))
+    (mixed : ∀ e ∈ Four.part F false, Erdos1020.FourBounds.AvoidsThree (Four.part F true) e) :
+    Erdos1020.FourBounds.Obstruction r F
+structure Erdos1020.FourBounds.Nine (F : Four.Family 37) : Prop
+number of parameters: 1
+fields:
+  Erdos1020.FourBounds.Nine.obs : Erdos1020.FourBounds.Obstruction 9 F
+  Erdos1020.FourBounds.Nine.size : Finset.card F = 71952365
+  Erdos1020.FourBounds.Nine.deletion_min : 56070620 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Nine.deletion_max : Finset.card (Four.part F false) ≤ 70607460
+  Erdos1020.FourBounds.Nine.link_min : 1344905 ≤ Finset.card (Four.part F true)
+  Erdos1020.FourBounds.Nine.link_max : Finset.card (Four.part F true) ≤ 15881745
+  Erdos1020.FourBounds.Nine.exterior : 1427680 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.Nine.deletion_exterior : 1229911 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.Nine.mixed_bound : Finset.card (Four.part F true) + 511632 ≤
+      16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Nine.covered : ∀ (T : Four.Edge 36),
+      Finset.card T = 3 →
+        Four.part F true ⊆ Four.meetFamily T 8 →
+          Finset.card (Four.part F true) ≤ 15864552 ∧ 56087813 ≤ Finset.card (Four.part F false)
+constructor:
+  Erdos1020.FourBounds.Nine.mk {F : Four.Family 37} (obs : Erdos1020.FourBounds.Obstruction 9 F)
+    (size : Finset.card F = 71952365) (deletion_min : 56070620 ≤ Finset.card (Four.part F false))
+    (deletion_max : Finset.card (Four.part F false) ≤ 70607460) (link_min : 1344905 ≤ Finset.card (Four.part F true))
+    (link_max : Finset.card (Four.part F true) ≤ 15881745) (exterior : 1427680 ≤ Finset.card (Four.outs F))
+    (deletion_exterior : 1229911 ≤ Finset.card (Four.outs (Four.part F false)))
+    (mixed_bound : Finset.card (Four.part F true) + 511632 ≤ 16376184 + Finset.card (Four.outs (Four.part F true)))
+    (covered :
+      ∀ (T : Four.Edge 36),
+        Finset.card T = 3 →
+          Four.part F true ⊆ Four.meetFamily T 8 →
+            Finset.card (Four.part F true) ≤ 15864552 ∧ 56087813 ≤ Finset.card (Four.part F false)) :
+    Erdos1020.FourBounds.Nine F
+structure Erdos1020.FourBounds.DenseNine (F : Four.Family 37) : Prop
+number of parameters: 1
+parents:
+  Erdos1020.FourBounds.DenseNine.toNine : Erdos1020.FourBounds.Nine F
+fields:
+  Erdos1020.FourBounds.Nine.obs : Erdos1020.FourBounds.Obstruction 9 F
+  Erdos1020.FourBounds.Nine.size : Finset.card F = 71952365
+  Erdos1020.FourBounds.Nine.deletion_min : 56070620 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Nine.deletion_max : Finset.card (Four.part F false) ≤ 70607460
+  Erdos1020.FourBounds.Nine.link_min : 1344905 ≤ Finset.card (Four.part F true)
+  Erdos1020.FourBounds.Nine.link_max : Finset.card (Four.part F true) ≤ 15881745
+  Erdos1020.FourBounds.Nine.exterior : 1427680 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.Nine.deletion_exterior : 1229911 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.Nine.mixed_bound : Finset.card (Four.part F true) + 511632 ≤
+      16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Nine.covered : ∀ (T : Four.Edge 36),
+      Finset.card T = 3 →
+        Four.part F true ⊆ Four.meetFamily T 8 →
+          Finset.card (Four.part F true) ≤ 15864552 ∧ 56087813 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.DenseNine.many : 2844271 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.DenseNine.filled : Erdos1020.Block.Filled F 9 5 8
+  Erdos1020.FourBounds.DenseNine.lower_exterior : 2232826 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.DenseNine.lower_filled : Erdos1020.Block.Filled (Four.part F false) 9 4 5
+  Erdos1020.FourBounds.DenseNine.mixed : Finset.card (Four.part F true) + 912798 ≤
+      16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.DenseNine.sparse_link : Finset.card (Four.part F true) ≤ 15762123 ∨
+      Finset.card (Four.part F true) + 1217064 ≤ 16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.DenseNine.cover_limit : ∀ (T : Four.Edge 36),
+      Finset.card T = 3 →
+        Four.part F true ⊆ Four.meetFamily T 8 →
+          Finset.card (Four.part F true) ≤ 15463386 ∧ 56488979 ≤ Finset.card (Four.part F false)
+constructor:
+  Erdos1020.FourBounds.DenseNine.mk {F : Four.Family 37} (toNine : Erdos1020.FourBounds.Nine F)
+    (many : 2844271 ≤ Finset.card (Four.outs F)) (filled : Erdos1020.Block.Filled F 9 5 8)
+    (lower_exterior : 2232826 ≤ Finset.card (Four.outs (Four.part F false)))
+    (lower_filled : Erdos1020.Block.Filled (Four.part F false) 9 4 5)
+    (mixed : Finset.card (Four.part F true) + 912798 ≤ 16376184 + Finset.card (Four.outs (Four.part F true)))
+    (sparse_link :
+      Finset.card (Four.part F true) ≤ 15762123 ∨
+        Finset.card (Four.part F true) + 1217064 ≤ 16376184 + Finset.card (Four.outs (Four.part F true)))
+    (cover_limit :
+      ∀ (T : Four.Edge 36),
+        Finset.card T = 3 →
+          Four.part F true ⊆ Four.meetFamily T 8 →
+            Finset.card (Four.part F true) ≤ 15463386 ∧ 56488979 ≤ Finset.card (Four.part F false)) :
+    Erdos1020.FourBounds.DenseNine F
+field notation resolution order:
+  Erdos1020.FourBounds.DenseNine, Erdos1020.FourBounds.Nine
+Erdos1020.four_through_eight (r n : ℕ) (lo : 3 ≤ r) (hi : r ≤ 8) (hn : r * 4 - 1 ≤ n) :
+  Erdos1020.f n r 4 = max ((r * 4 - 1).choose r) (n.choose r - (n - 4 + 1).choose r)
+Erdos1020.four_all_sizes (r n : ℕ) (lo : 3 ≤ r) (hi : r ≤ 8) :
+  Erdos1020.f n r 4 =
+    if n < 4 * r then n.choose r else if n = 4 * r then (n - 1).choose r else n.choose r - (n - 3).choose r
+Erdos1020.four_reduction :
+  (∀ (r : ℕ),
+      3 ≤ r →
+        ∀ (n : ℕ), r * 4 - 1 ≤ n → Erdos1020.f n r 4 = max ((r * 4 - 1).choose r) (n.choose r - (n - 4 + 1).choose r)) ↔
+    ∀ (r : ℕ), 9 ≤ r → Erdos1020.FourBounds.Critical r
+Erdos1020.four_obstructions :
+  (∀ (r : ℕ),
+      3 ≤ r →
+        ∀ (n : ℕ), r * 4 - 1 ≤ n → Erdos1020.f n r 4 = max ((r * 4 - 1).choose r) (n.choose r - (n - 4 + 1).choose r)) ↔
+    ∀ (r : ℕ), 9 ≤ r → ∀ (F : Four.Family (4 * r + 1)), ¬Erdos1020.FourBounds.Obstruction r F
+Erdos1020.nine_reduction :
+  (∀ (n : ℕ), 35 ≤ n → Erdos1020.f n 9 4 = max (Nat.choose 35 9) (n.choose 9 - (n - 4 + 1).choose 9)) ↔
+    ∀ (F : Four.Family 37), ¬Erdos1020.FourBounds.Critical37 F
+structure Erdos1020.FourBounds.Test38 (F : Four.Family 38) : Prop
+number of parameters: 1
+fields:
+  Erdos1020.FourBounds.Test38.game : Four.Game F 9
+  Erdos1020.FourBounds.Test38.size : Finset.card F = 92404181
+  Erdos1020.FourBounds.Test38.exterior : 4242079 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.Test38.filled : Erdos1020.Block.Filled F 9 5 8
+  Erdos1020.FourBounds.Test38.deletion_min : 72730129 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Test38.deletion_max : Finset.card (Four.part F false) ≤ 73628232
+  Erdos1020.FourBounds.Test38.deletion_exterior : 3622035 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.Test38.deletion_filled : Erdos1020.Block.Filled (Four.part F false) 9 5 8
+  Erdos1020.FourBounds.Test38.link_min : 18775949 ≤ Finset.card (Four.part F true)
+  Erdos1020.FourBounds.Test38.link_max : Finset.card (Four.part F true) ≤ 19674052
+  Erdos1020.FourBounds.Test38.mixed : Finset.card (Four.part F true) + 1397808 ≤
+      20451816 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Test38.link_alternative : Finset.card (Four.part F true) ≤ 19461969 ∨
+      Finset.card (Four.part F true) + 1705440 ≤ 20451816 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Test38.covered : ∀ (T : Four.Edge 37),
+      Finset.card T = 3 →
+        Four.part F true ⊆ Four.meetFamily T 8 →
+          Finset.card (Four.part F true) ≤ 19054008 ∧ 73350173 ≤ Finset.card (Four.part F false)
+constructor:
+  Erdos1020.FourBounds.Test38.mk {F : Four.Family 38} (game : Four.Game F 9) (size : Finset.card F = 92404181)
+    (exterior : 4242079 ≤ Finset.card (Four.outs F)) (filled : Erdos1020.Block.Filled F 9 5 8)
+    (deletion_min : 72730129 ≤ Finset.card (Four.part F false))
+    (deletion_max : Finset.card (Four.part F false) ≤ 73628232)
+    (deletion_exterior : 3622035 ≤ Finset.card (Four.outs (Four.part F false)))
+    (deletion_filled : Erdos1020.Block.Filled (Four.part F false) 9 5 8)
+    (link_min : 18775949 ≤ Finset.card (Four.part F true)) (link_max : Finset.card (Four.part F true) ≤ 19674052)
+    (mixed : Finset.card (Four.part F true) + 1397808 ≤ 20451816 + Finset.card (Four.outs (Four.part F true)))
+    (link_alternative :
+      Finset.card (Four.part F true) ≤ 19461969 ∨
+        Finset.card (Four.part F true) + 1705440 ≤ 20451816 + Finset.card (Four.outs (Four.part F true)))
+    (covered :
+      ∀ (T : Four.Edge 37),
+        Finset.card T = 3 →
+          Four.part F true ⊆ Four.meetFamily T 8 →
+            Finset.card (Four.part F true) ≤ 19054008 ∧ 73350173 ≤ Finset.card (Four.part F false)) :
+    Erdos1020.FourBounds.Test38 F
+structure Erdos1020.FourBounds.Critical37 (F : Four.Family 37) : Prop
+number of parameters: 1
+parents:
+  Erdos1020.FourBounds.Critical37.toDenseNine : Erdos1020.FourBounds.DenseNine F
+fields:
+  Erdos1020.FourBounds.Nine.obs : Erdos1020.FourBounds.Obstruction 9 F
+  Erdos1020.FourBounds.Nine.size : Finset.card F = 71952365
+  Erdos1020.FourBounds.Nine.deletion_min : 56070620 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Nine.deletion_max : Finset.card (Four.part F false) ≤ 70607460
+  Erdos1020.FourBounds.Nine.link_min : 1344905 ≤ Finset.card (Four.part F true)
+  Erdos1020.FourBounds.Nine.link_max : Finset.card (Four.part F true) ≤ 15881745
+  Erdos1020.FourBounds.Nine.exterior : 1427680 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.Nine.deletion_exterior : 1229911 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.Nine.mixed_bound : Finset.card (Four.part F true) + 511632 ≤
+      16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Nine.covered : ∀ (T : Four.Edge 36),
+      Finset.card T = 3 →
+        Four.part F true ⊆ Four.meetFamily T 8 →
+          Finset.card (Four.part F true) ≤ 15864552 ∧ 56087813 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.DenseNine.many : 2844271 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.DenseNine.filled : Erdos1020.Block.Filled F 9 5 8
+  Erdos1020.FourBounds.DenseNine.lower_exterior : 2232826 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.DenseNine.lower_filled : Erdos1020.Block.Filled (Four.part F false) 9 4 5
+  Erdos1020.FourBounds.DenseNine.mixed : Finset.card (Four.part F true) + 912798 ≤
+      16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.DenseNine.sparse_link : Finset.card (Four.part F true) ≤ 15762123 ∨
+      Finset.card (Four.part F true) + 1217064 ≤ 16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.DenseNine.cover_limit : ∀ (T : Four.Edge 36),
+      Finset.card T = 3 →
+        Four.part F true ⊆ Four.meetFamily T 8 →
+          Finset.card (Four.part F true) ≤ 15463386 ∧ 56488979 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Critical37.exterior_bound : 8358900 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.Critical37.deletion_bound : 6871598 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.Critical37.deletion_strip : Erdos1020.Block.Filled (Four.part F false) 9 4 8
+  Erdos1020.FourBounds.Critical37.missing : 2044494 ≤ (Erdos1020.Slice.holes (Four.part F true) 7).card
+  Erdos1020.FourBounds.Critical37.cross : Finset.card (Four.part F true) + 2044494 ≤
+      16376184 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Critical37.dichotomy : Four.LargeCover (Four.part F true) ∨
+      Finset.card (Four.part F true) ≤ 14331690 ∧ 57620675 ≤ Finset.card (Four.part F false)
+constructor:
+  Erdos1020.FourBounds.Critical37.mk {F : Four.Family 37} (toDenseNine : Erdos1020.FourBounds.DenseNine F)
+    (exterior_bound : 8358900 ≤ Finset.card (Four.outs F))
+    (deletion_bound : 6871598 ≤ Finset.card (Four.outs (Four.part F false)))
+    (deletion_strip : Erdos1020.Block.Filled (Four.part F false) 9 4 8)
+    (missing : 2044494 ≤ (Erdos1020.Slice.holes (Four.part F true) 7).card)
+    (cross : Finset.card (Four.part F true) + 2044494 ≤ 16376184 + Finset.card (Four.outs (Four.part F true)))
+    (dichotomy :
+      Four.LargeCover (Four.part F true) ∨
+        Finset.card (Four.part F true) ≤ 14331690 ∧ 57620675 ≤ Finset.card (Four.part F false)) :
+    Erdos1020.FourBounds.Critical37 F
+field notation resolution order:
+  Erdos1020.FourBounds.Critical37, Erdos1020.FourBounds.DenseNine, Erdos1020.FourBounds.Nine
+structure Erdos1020.FourBounds.Critical38 (F : Four.Family 38) : Prop
+number of parameters: 1
+parents:
+  Erdos1020.FourBounds.Critical38.toTest38 : Erdos1020.FourBounds.Test38 F
+fields:
+  Erdos1020.FourBounds.Test38.game : Four.Game F 9
+  Erdos1020.FourBounds.Test38.size : Finset.card F = 92404181
+  Erdos1020.FourBounds.Test38.exterior : 4242079 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.Test38.filled : Erdos1020.Block.Filled F 9 5 8
+  Erdos1020.FourBounds.Test38.deletion_min : 72730129 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Test38.deletion_max : Finset.card (Four.part F false) ≤ 73628232
+  Erdos1020.FourBounds.Test38.deletion_exterior : 3622035 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.Test38.deletion_filled : Erdos1020.Block.Filled (Four.part F false) 9 5 8
+  Erdos1020.FourBounds.Test38.link_min : 18775949 ≤ Finset.card (Four.part F true)
+  Erdos1020.FourBounds.Test38.link_max : Finset.card (Four.part F true) ≤ 19674052
+  Erdos1020.FourBounds.Test38.mixed : Finset.card (Four.part F true) + 1397808 ≤
+      20451816 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Test38.link_alternative : Finset.card (Four.part F true) ≤ 19461969 ∨
+      Finset.card (Four.part F true) + 1705440 ≤ 20451816 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Test38.covered : ∀ (T : Four.Edge 37),
+      Finset.card T = 3 →
+        Four.part F true ⊆ Four.meetFamily T 8 →
+          Finset.card (Four.part F true) ≤ 19054008 ∧ 73350173 ≤ Finset.card (Four.part F false)
+  Erdos1020.FourBounds.Critical38.exterior_bound : 11149928 ≤ Finset.card (Four.outs F)
+  Erdos1020.FourBounds.Critical38.deletion_bound : 9414269 ≤ Finset.card (Four.outs (Four.part F false))
+  Erdos1020.FourBounds.Critical38.deletion_strip : Erdos1020.Block.Filled (Four.part F false) 9 4 8
+  Erdos1020.FourBounds.Critical38.missing : 2663785 ≤ (Erdos1020.Slice.holes (Four.part F true) 7).card
+  Erdos1020.FourBounds.Critical38.cross : Finset.card (Four.part F true) + 2663785 ≤
+      20451816 + Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Critical38.link_exterior : 987918 ≤ Finset.card (Four.outs (Four.part F true))
+  Erdos1020.FourBounds.Critical38.uncovered : Four.LargeCover (Four.part F true)
+constructor:
+  Erdos1020.FourBounds.Critical38.mk {F : Four.Family 38} (toTest38 : Erdos1020.FourBounds.Test38 F)
+    (exterior_bound : 11149928 ≤ Finset.card (Four.outs F))
+    (deletion_bound : 9414269 ≤ Finset.card (Four.outs (Four.part F false)))
+    (deletion_strip : Erdos1020.Block.Filled (Four.part F false) 9 4 8)
+    (missing : 2663785 ≤ (Erdos1020.Slice.holes (Four.part F true) 7).card)
+    (cross : Finset.card (Four.part F true) + 2663785 ≤ 20451816 + Finset.card (Four.outs (Four.part F true)))
+    (link_exterior : 987918 ≤ Finset.card (Four.outs (Four.part F true)))
+    (uncovered : Four.LargeCover (Four.part F true)) : Erdos1020.FourBounds.Critical38 F
+field notation resolution order:
+  Erdos1020.FourBounds.Critical38, Erdos1020.FourBounds.Test38
+'Erdos1020.test_thirty_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.four_through_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.four_all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.four_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.four_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.nine_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.higher_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.higher_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.nine_classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.nine_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.nine_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.nine_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.higher_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Erdos1020.FourBounds.critical37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.FourBounds.critical38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.FourBounds.critical37_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.FourBounds.critical38_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

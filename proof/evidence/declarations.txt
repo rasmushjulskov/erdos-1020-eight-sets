@@ -1,0 +1,4 @@
+Inspected 296067 local declarations including 77054 theorems from 2106 imported modules.
+No locally declared axioms. All local axiom lists passed.
+Direct traversal of 26 roots reached 269735 constants from 2229 modules.
+Axioms reached by traversal [Quot.sound, Classical.choice, propext]

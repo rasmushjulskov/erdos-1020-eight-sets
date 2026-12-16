@@ -1,0 +1,6 @@
+'Four.result25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.Grid.Present.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.Grid.Absent.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.Eight.six_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.Eight.seven_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1020.Eight.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]

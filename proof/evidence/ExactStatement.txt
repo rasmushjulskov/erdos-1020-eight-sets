@@ -1,0 +1,73 @@
+EightFiniteSets.maximum (n : ℕ) :
+  IsGreatest {m | ∃ F, (∀ a ∈ F, a.card = 8) ∧ (¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint) ∧ F.card = m}
+    (if n ≤ 31 then n.choose 8 else if n = 32 then Nat.choose 31 8 else n.choose 8 - (n - 3).choose 8)
+EightFiniteSets.equality {n : ℕ} (F : Finset (Finset (Fin n))) (hu : ∀ a ∈ F, a.card = 8)
+  (hf : ¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint) :
+  (F.card = if n ≤ 31 then n.choose 8 else if n = 32 then Nat.choose 31 8 else n.choose 8 - (n - 3).choose 8) ↔
+    if n ≤ 31 then ∀ (a : Finset (Fin n)), a ∈ F ↔ a.card = 8
+    else
+      if n = 32 then ∃ j, ∀ (a : Finset (Fin n)), a ∈ F ↔ a.card = 8 ∧ j ∉ a
+      else ∃ T, T.card = 3 ∧ ∀ (a : Finset (Fin n)), a ∈ F ↔ a.card = 8 ∧ ¬Disjoint a T
+EightFiniteSets.unique_triple_33 (F : Finset (Finset (Fin 33))) (hu : ∀ a ∈ F, a.card = 8)
+  (hf : ¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint) (large : 8030758 ≤ F.card) :
+  ∃! T, T.card = 3 ∧ ∀ a ∈ F, ¬Disjoint a T
+'EightFiniteSets.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.unique_triple_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightFiniteSets.counts {n j : ℕ} (hn : 33 ≤ n)
+  (hj : j < if n = 33 then 474 else if n = 34 then 112101 else if n = 35 then 274870 else (n - 11).choose 7 - 1) :
+  have b := n.choose 8 - (n - 3).choose 8;
+  {F ∈ Finset.powersetCard (b - j) (Finset.powersetCard 8 Finset.univ) |
+        ¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint}.card =
+    n.choose 3 * b.choose j
+EightFiniteSets.uncovered_boundary :
+  ∃ d,
+    474 ≤ d ∧
+      d ≤ 142506 ∧
+        IsGreatest
+          {m |
+            ∃ F,
+              (∀ a ∈ F, a.card = 8) ∧
+                (¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint) ∧
+                  (∀ (T : Finset (Fin 33)), T.card = 3 → ∃ a ∈ F, Disjoint a T) ∧ F.card = m}
+          (8031231 - d)
+'EightFiniteSets.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.uncovered_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightFiniteSets.four_maximum (r n : ℕ) (lo : 3 ≤ r) (hi : r ≤ 8) :
+  IsGreatest {m | ∃ F, (∀ a ∈ F, a.card = r) ∧ (¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint) ∧ F.card = m}
+    (if n < 4 * r then n.choose r else if n = 4 * r then (n - 1).choose r else n.choose r - (n - 3).choose r)
+'EightFiniteSets.four_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightFiniteSets.restricted {n : ℕ} (hn : 36 ≤ n) :
+  IsGreatest
+    {m |
+      ∃ F,
+        (∀ a ∈ F, a.card = 8) ∧
+          (¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint) ∧
+            (∀ (T : Finset (Fin n)), T.card = 3 → ∃ a ∈ F, Disjoint a T) ∧ F.card = m}
+    (n.choose 8 - (n - 3).choose 8 + 1 - (n - 11).choose 7)
+'EightFiniteSets.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightFiniteSets.restricted_equality {n : ℕ} (hn : 36 ≤ n) (F : Finset (Finset (Fin n))) :
+  (∀ a ∈ F, a.card = 8) ∧
+      (¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint) ∧
+        (∀ (T : Finset (Fin n)), T.card = 3 → ∃ a ∈ F, Disjoint a T) ∧
+          F.card = n.choose 8 - (n - 3).choose 8 + 1 - (n - 11).choose 7 ↔
+    ∃ L x E,
+      L.card = 2 ∧
+        x ∉ L ∧
+          E.card = 8 ∧
+            Disjoint E (insert x L) ∧
+              ∀ (a : Finset (Fin n)), a ∈ F ↔ a.card = 8 ∧ (¬Disjoint a L ∨ x ∈ a ∧ ¬Disjoint a E ∨ E ⊆ a)
+'EightFiniteSets.restricted_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightFiniteSets.first_exceptional_count {n : ℕ} (hn : 36 ≤ n) :
+  have b := n.choose 8 - (n - 3).choose 8;
+  {F ∈ Finset.powersetCard (b + 1 - (n - 11).choose 7) (Finset.powersetCard 8 Finset.univ) |
+        ¬∃ M ⊆ F, M.card = 4 ∧ (↑M).Pairwise Disjoint}.card =
+    n.choose 3 * b.choose ((n - 11).choose 7 - 1) + n.choose 2 * ((n - 2) * (n - 3).choose 8)
+'EightFiniteSets.first_exceptional_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.nine_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.nine_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.nine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.nine_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.nine_restricted_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.nine_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightFiniteSets.nine_counts_early' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8,7 +8,7 @@ python3 -B finite/recount.py
 
 This optional check reads only the six raw coefficient lists and the small table of local distributions. It needs no Lean installation, network access or numerical optimizer. It writes the binary and intermediate tables into a temporary directory. The checked output is in [results.txt](results.txt).
 
-The [proof guide](../guide/Proof.pdf) explains why the rows of these lists give valid inequalities. The recount assumes the stated lower-rank bounds. The formal proof in the parent directory supplies those bounds and verifies the argument applying them.
+The [paper](../../paper/main.pdf) explains why the rows of these lists give valid inequalities. The recount assumes the stated lower-rank bounds. The formal proof in the parent directory supplies those bounds and verifies the argument applying them.
 
 ## What gets counted
 
