@@ -1,5 +1,5 @@
 #set document(title: "Two obstructions to a large uncovered family on 33 points",
-  description: "Partial argument for the eight-set problem. Private research note.", date: none)
+  description: "Partial argument for the eight-set problem. Exploratory research note.", date: none)
 #let ink = rgb("#172632")
 #let accent = rgb("#14586a")
 #let small(body) = text(size: 9pt, tracking: .45pt, fill: accent, smallcaps(body))
@@ -13,7 +13,7 @@
   },
   footer: context {
     set text(size: 9pt, fill: accent)
-    [Private research note #h(1fr) #counter(page).display("1")]
+    [Exploratory note · Unreviewed #h(1fr) #counter(page).display("1")]
   })
 #set text(font: "Libertinus Serif", lang: "en", size: 12.65pt, fill: ink)
 #set par(justify: true, leading: .69em, spacing: 1.04em)

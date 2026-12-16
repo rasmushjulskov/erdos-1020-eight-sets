@@ -1,6 +1,6 @@
 # Eight-sets with no four pairwise disjoint members
 
-[Read the private draft](main.pdf) or open the [Typst source](main.typ). The paper treats uniformity eight and a forbidden matching of size four. The restricted maximum is exact for at least 36 points. Section 2 gives the bounds proved for 33, 34 and 35 points.
+[Read the preprint](main.pdf) or open the [Typst source](main.typ). The paper treats uniformity eight and a forbidden matching of size four. The restricted maximum is exact for at least 36 points. Section 2 gives the bounds proved for 33, 34 and 35 points.
 
 A separate partial research note in [structural/note.pdf](structural/note.pdf) ([Typst source](structural/note.typ), exact-rational checker [structural/check.py](structural/check.py)) derives certificate-free structural obstructions on 33 points.
 
@@ -27,7 +27,7 @@ print("Rebuilt PDF matches the checked-in copy byte for byte")
 PY
 ```
 
-To regenerate the file after editing the source, run the following command and inspect the resulting pages. The reference copy has 15 A4 pages, one numbered section per page.
+To regenerate the file after editing the source, run the following command and inspect the resulting pages. The reference copy has 16 A4 pages. The worked projection continues Section 7 on page 8.
 
 ```sh
 paper/.venv/bin/python -B - <<'PY'
@@ -44,12 +44,41 @@ These checks use the Python standard library. Run them from the repository root.
 
 ```sh
 python3 -B scripts/check_paper.py
+python3 -B paper/check_projection.py
 python3 -B proof/verify.py --check
 ```
 
 The [paper checker](../scripts/check_paper.py) enumerates the 18,729 profiles and checks the pivots, six branch bounds, signed totals, gaps and 34 induction entries against the manuscript source. The [proof verifier](../proof/verify.py) checks file hashes, the import graph and recorded build and replay evidence. It reports separately whether a fresh replay record is present.
 
 To recompute the rows with a C++17 compiler and Python, run `python3 -B proof/finite/recount.py`. Compare the output with [the recorded totals](../proof/finite/results.txt). The [recount](../proof/finite/README.md) shares the coefficient lists and assumes the two lower-rank bounds. For a new Lean build and kernel replay, follow [the proof instructions](../proof/README.md#rebuild-the-proof). Each check has a different scope. The mathematical exposition and its correspondence to the formal statements still require human review.
+
+## Review the proof
+
+The manuscript has not undergone external peer review. The [claim-by-claim guide](REVIEW.md) traces the hypotheses, the six cases and the equality arguments. The [worked example checker](check_projection.py) uses the Python standard library to count all 177,100 lifts for the first two-group deletion row of Q1 low. It compares all 2,035 nonzero entries, the multiplier and the extra term with the Lean literals.
+
+[CheckPaper.lean](CheckPaper.lean) imports the completed proof, assembles the six cases with their lower ranks supplied, applies the tight branch with its integer cutoff, and checks Lemma 4, Theorem 2 and the three deficit intervals. It prints the axiom lists of the main conclusions. It is separate from the 2,106-module proof graph.
+
+After a [full build](../proof/README.md#rebuild-the-proof), run the following in a POSIX shell from the repository root with the same Lean toolchain. The paths assume the layout in the proof guide. Adjust them if the build used different directories.
+
+```sh
+(
+  set -eu
+  mathlib="$PWD/../emc-mathlib4"
+  objects="$PWD/proof/.verify/full/objects"
+  test -f "$objects/ExactStatement.olean"
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  unset LEAN_PATH LEAN_SRC_PATH
+  export ELAN_TOOLCHAIN="$(cat proof/lean-toolchain)"
+  deps=$(cd "$mathlib" && lake env printenv LEAN_PATH)
+  export LEAN_PATH="$tmp:$objects:$deps"
+  cd paper
+  lean -j1 -M5500 -s131072 -o "$tmp/CheckPaper.olean" CheckPaper.lean
+  leanchecker -v CheckPaper
+)
+```
+
+All eleven reports should list only `propext`, `Classical.choice` and `Quot.sound`. This last replay checks the reader file against the imported proof. The full empty-environment replay is a separate step in the proof guide.
 
 ## Locate a claim
 

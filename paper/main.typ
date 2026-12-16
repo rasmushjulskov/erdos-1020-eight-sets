@@ -1,5 +1,5 @@
 #set document(title: "Eight-sets with no four pairwise disjoint members",
-  description: "The eight-uniform case of Erdős problem 1020 with matching number at most three. Private research draft.",
+  description: "The eight-uniform case of Erdős problem 1020 with matching number at most three. Preprint. External peer review pending.",
   date: none)
 #let ink = rgb("#15232b")
 #let accent = rgb("#155364")
@@ -16,7 +16,7 @@
   },
   footer: context {
     set text(size: 9pt, fill: quiet)
-    [Private draft #h(1fr) #counter(page).display("1")]
+    [Preprint · External peer review pending #h(1fr) #counter(page).display("1")]
   })
 #set text(font: "Libertinus Serif", lang: "en", size: 12.25pt, fill: ink)
 #set par(justify: true, leading: .665em, spacing: .95em)
@@ -186,16 +186,16 @@ Reserve one or two groups of four distinct points, disjoint across groups. Withi
 
 Lift an $(8-g)$-set $A subset.eq W$ to an eight-set. In the first rule a group adds $c_i$ for the first mark $d_i in A$, or adds $c_4$ if there is none. For four disjoint inputs each early site is used at most once, since its mark occurs at most once. At and beyond $c_4$ the four reserved positions accommodate all four additions of the group. Summing over groups proves the prefix criterion for the lifts.
 
-The second rule adds every $c_i$ triggered by a mark, again adding $c_4$ if none occurs. For $m>=1$ triggers schedule $m-1$ deletions strictly before the block of $c_4$. After all additions, process cutoffs in increasing order and delete the latest eligible points from the entire current set. Each cutoff has enough points, since the groups due so far supplied at least their total scheduled deletions before it. In any prefix reaching $c_4$ subtract those deletions for this group, leaving four net additions over four disjoint inputs. Before $c_4$ the early sites still occur at most once each. Ignoring any further deletions only increases the prefix bound.
+The second rule adds every $c_i$ triggered by a mark, again adding $c_4$ if none occurs. For $m>=1$ triggers schedule $m-1$ deletions strictly before the block of $c_4$. After all additions, process cutoffs in increasing order and delete the latest eligible points from the entire current set. The groups due by a cutoff supply at least as many eligible points as the deletions due by then. In a prefix reaching $c_4$, all deletions charged to this group have occurred within the prefix. Across four disjoint inputs its additions less these deletions total four. This accounting holds even when a deletion removes an input point or another group’s addition. Before $c_4$ count only the distinct early sites used and ignore deletions. The inputs use each nonreserved point at most once, proving the prefix bound.
 
 == Averaging without a symmetry assumption on the family
-The inputs with present deterministic lifts are admissible, by the prefix criterion. Before averaging, randomize deletions within the latest eligible occupied block. This leaves the output profile unchanged and can only move the output later. Indeed, deleting the last $h$ points before label $l$ changes prefix counts $a(u)$ to $min\{a(u),a(l-1)-h\}$ for $u<l$ and to $a(u)-h$ thereafter. This map is monotone and gives the largest possible prefix counts. Induct over the cutoffs. A missing deterministic lift thus remains missing.
+For fixed reserves and marks the inputs with present deterministic lifts form an admissible family. Before averaging, randomize deletions within the latest eligible occupied block. This leaves the output profile unchanged and can only move the output later. Indeed, deleting the last $h$ points before label $l$ changes prefix counts $a(u)$ to $min\{a(u),a(l-1)-h\}$ for $u<l$ and to $a(u)-h$ thereafter. This map is monotone and gives the largest possible prefix counts. Induct over the cutoffs. A missing deterministic lift thus remains missing.
 
 Assign the reserved points and marks uniformly within their prescribed blocks, respecting distinctness. For each profile $p$ the number $z_p$ of inputs lifting to $p$ is invariant under these assignments. Permuting labels within blocks preserves the randomized experiment, so each output of that profile has expected multiplicity $z_p/w_p$. Section 4 now gives
 $ sum_p z_p y_p >= cases(
  bc(29,7)-902 thin 980=657 thin 800 & "for one group,",
  bc(25,6)-102 thin 487=74 thin 613 & "for two groups.") $
-Here a missing input means an input whose lift is missing. Several inputs can have the same lift. For instance, if two marks trigger two early sites, a deletion can remove an original input point. This explains why the coefficients $z_p$ count inputs even when the profile weight $w_p$ is small.
+Indeed, the lower-rank bound gives a minimum number of missing lifts before randomization. That number cannot decrease under the randomized deletions. Its expectation is the left side, which counts inputs with multiplicity.
 
 For a concrete one-group rule, reserve $1,2,4,8$ and mark $32,33,28$ in that order. These block choices occur in the first projection row of Q1 low. The set $\{3,5,6,7,9,28,33\}$ lifts by adjoining 2, since the second mark is the first one found.
 
@@ -203,7 +203,7 @@ For a concrete one-group rule, reserve $1,2,4,8$ and mark $32,33,28$ in that ord
 == Forcing the restricted six-set bound
 With two groups, a deterministic lift is weakly earlier than the input with both last sites appended. Indeed, in a triggered group one could delete all but one of its early additions at its own cutoff. The latest eligible deletions maximize every prefix count. For the six-sets on the first nine points of $W$, take points four through nine of $W$ and append both last sites. Form $T$ by maximizing each coordinate of this sorted list over all allocations of the reserved roles within blocks. This gives a common upper bound for the deterministic lifts in question.
 
-If $T$ is present, the preimage contains all six-sets on nine points and is uncovered. Thus the right side increases by $102 thin 487-100 thin 947=1 thin 540$. In general we may use
+If $T$ is present, the deterministic preimage contains all six-sets on nine points for every allocation. It is uncovered, since removing three points leaves at least six of the nine. Thus the right side increases by $102 thin 487-100 thin 947=1 thin 540$. In general we may use
 $ sum_p z_p y_p + 1 thin 540 R >= 74 thin 613 + 1 thin 540 $
 whenever $R>=0$ and $R>=1$ if $T$ is absent. Take $R=0$ if a fixed present set forces $T$, or $R=y_j$ if the earliest set of profile $j$ is weakly later than $T$. In Q0 let $N>0$ count sets of profile $j$ weakly later than $T$ outside $U(P) union U(Q)$. These would be additional missing sets if $T$ were absent, so $R=(w_j y_j-l_j)/N$ also works.
 
@@ -212,11 +212,41 @@ In profile $i$ realize the missing indicator $f$ by independent uniform choices 
 $ y_(i)(1-y_i) <= sum_G bb(E) [ag(f bar.v "choices outside " G)]. $
 Each summand is the probability of such a change at that step, by conditional independence.
 
-Charge each group to a move of one point from block $u$ to block $v$ with spare space, producing profile $j$. For $u<v$ the missing local choices force all their images to be missing. For $u>v$ use present choices instead. These forcing classes are respectively filters and ideals in the product of the two local orders. For a one-block group, condition on the other endpoint and choose a uniform selected point to remove or a uniform vacant point to add there. Averaging gives the uniform marginal in that block after the move.
+Charge each group to a move of one point from block $u$ to block $v$ with spare space, producing profile $j$. For $u<v$ the missing local choices force all their images to be missing. For $u>v$ use present choices instead. These forcing classes are respectively filters and ideals in the product of the two local orders. For a one-block group, first fix the other endpoint’s subset. At that endpoint remove a uniform selected point or add a uniform vacant point, as appropriate. After averaging, the resulting subset is uniform by symmetry.
 
 Let $N,M$ be the numbers of local choices before and after the move. If $h$ choices force a shadow of size $m$ (the union of all their images), the finite test in Section 8 gives a coefficient $lambda$ with
 $ h(N-h)/N^2 <= lambda (m/M-h/N). $
-Thus the expected conditional variance is at most $lambda (y_j-y_i)$ for a right move or $lambda (y_i-y_j)$ for a left move. Write $g_i$ for the sum of these bounds over $G$.
+The mean of $h/N$ is $y_i$ for a right move and $1-y_i$ for a left move. The mean of $m/M$ is at most $y_j$ or $1-y_j$, respectively, by forcing. Hence the expected conditional variance is at most $lambda (y_j-y_i)$ or $lambda (y_i-y_j)$. Write $g_i$ for the sum of these bounds over $G$.
+
+#pagebreak()
+= A two-group projection in the limiting branch
+Consider the first `D` row of Q1 low, line 185 of the decompressed list. It uses the second rule of Section 6. Blocks are numbered from zero. The first two numbers after `D` are the multiplier $a$ and the profile index for the extra term in Section 7. The remaining entries specify blocks for eight reserved sites and six marks.
+#align(center)[`D 20486525025 1320 0 1 2 3 3 3 3 5 6 9 5 9 9 9`]
+
+Take the largest still unused point of each indicated block, in order. This gives
+#tab((1fr, 1.65fr, 1.5fr, 1.65fr),
+  [Group], [Reserved sites], [Marks], [Delete strictly before],
+  [First], [$(1,2,3,7)$], [$(19,31,14)$], [4],
+  [Second], [$(6,5,4,15)$], [$(30,29,28)$], [12])
+The input $\{8,10,19,29,30,31\}$ triggers sites $1,2$ and $6,5$. Delete 2 and then 10. The deterministic output is $\{1,5,6,8,19,29,30,31\}$. Deleting 1 and then 8 instead gives a later output of the same profile.
+
+== Counting a coefficient by hand
+The output profile is $p=p_14445=(1,0,0,2,1,0,1,0,0,3,0)$, of weight $384$. Since one point of $[8,11]$ survives, no deletion at the second cutoff can reach $[4,7]$. The first group must trigger to supply 1, so it cannot supply 7. Hence the two points in $[4,7]$ come from exactly two of the marks $28,29,30$. The third point in $[28,31]$ must be 31. None of these marks can be deleted. To supply 1 the input must contain 19. It cannot contain 14, which would survive in the empty block $[12,15]$.
+
+Thus the input consists of 19, 31, two of $28,29,30$ and two of $8,9,10,11$. Conversely all such inputs work. This gives $z_p=bc(3,2)bc(4,2)=18$. Several inputs give the same deterministic output. After averaging, each set in the profile has expected multiplicity $18/384=3/64$.
+
+== When the restricted bound applies
+For any allocation, positions four through nine of $W$ are 11, the three unreserved points in $[12,15]$, and 16, 17. Appending the two last sites and taking coordinatewise maxima gives
+$ T=(7,11,12,13,14,15,16,17) ≼ (8,12,13,14,15,16,17,18). $
+The right side is the earliest set of profile 1320. If $T$ is absent, $y_1320=1$. If it is present, every deterministic preimage is uncovered. Either way the row reads
+$ sum_i z_i y_i + 1540 y_1320 >= 76 thin 153. $
+With $a=20 thin 486 thin 525 thin 025$ this row contributes the following terms to the sum in Section 8. Profile 1320 has no unadjusted lifts, since an output can use at most three points in $[12,15]$ unless the second group defaults to 15. In that case the first group still supplies a point in $[7]$.
+#tab((2.3fr, 1fr, 2fr),
+  [Quantity], [Change], [Signed value],
+  [Integer total], [$76 thin 153a$], [$+1 thin 560 thin 110 thin 340 thin 228 thin 825$],
+  [Column 14,445], [$-18a$], [$-368 thin 757 thin 450 thin 450$],
+  [Column 1,320], [$-1540a$], [$-31 thin 549 thin 248 thin 538 thin 500$])
+The script `paper/check_projection.py` checks all 177,100 lifts against map 78 in Lean.
 
 #sec(8, [Checking and summing the rows])
 == The small shadow calculation
@@ -224,14 +254,16 @@ For a single varying block of width $b$ with $r$ selected points use $lambda=r(b
 
 For each shape, list all local subsets in each block. Form the product order using sorted coordinates, and record the shadow of each choice by removing one source point and adjoining one destination point. For one varying block only its own operation is needed. Starting with the empty set, for each element adjoin its principal ideal to every family so far, retaining both the old and new families and discarding duplicates. Every ideal is a union of these generators. Repeat for filters. On the 3,800 ideals and 3,800 filters in these spaces check the inequality of Section 7 by cross multiplication. The largest space has 36 elements.
 
+For example, suppose a right move removes a singleton from a block of four, with the other endpoint fixed as in Section 7. For $h>0$ the shadow consists of the empty subset. The test reduces to $(h/4)(1-h/4)<= (3/4)(1-h/4)$ for $1<=h<=4$, with equality at $h=3,4$. For $h=0$ both sides vanish.
+
 For the low branch, let $a$ have cumulative counts the pointwise maximum of those of $i$ and of the pivot. For the high branch take the minimum, giving $b$. These are valid profiles since each increment lies within the corresponding block capacity. Section 5 gives $y_a<=min(y_i,t)$ or $y_b>=max(y_i,t)$, respectively. Splitting at $y_i=t$ in $g_i>=y_(i)(1-y_i)$ gives the linear rows
 $ g_i >= y_a-t y_i quad "(low)," quad g_i >= t-y_b+(1-t)y_i quad "(high)." $
 
 == Signed arithmetic
-Start with $c=10^11 w$ and $T=0$. For each row $alpha dot y>=b$ with nonnegative integer multiplier $a$, add $floor(a b)$ to $T$ and subtract $ceil(a alpha_i)$ from $c_i$ for each signed term, rounding terms separately. This includes the branch row $-y_p>=-t$ or $y_p>=t$. Since $y>=0$, rounding preserves
+Start with $c=10^11 w$ and $T=0$. For each row $alpha dot y>=b$ with nonnegative integer multiplier $a$, add $floor(a b)$ to $T$ and subtract $ceil(a alpha_i)$ from $c_i$ for each signed term, rounding terms separately. This includes the branch row $-y_p>=-t$ or $y_p>=t$. Since $ceil(a alpha_i)>=a alpha_i$ even for negative coefficients, the rounded left side can only increase for $y>=0$. We obtain
 $ 10^11 sum_i w_i y_i >= T+c dot y >= T+J, quad
  J=sum_i floor((c_i e_i)/w_i), $
-where $e_i=l_i$ if $c_i>=0$ and $e_i=u_i$ otherwise. This accounts for every residual term.
+where $e_i=l_i$ if $c_i>=0$ and $e_i=u_i$ otherwise. For example, Q0 low has $J=-9 thin 357 thin 087 thin 321 thin 712 thin 702 thin 335$. Discarding a negative remainder would invalidate the bound.
 #tab((.93fr,.72fr,1.96fr,1.13fr,.8fr),
  [Branch], [Rows], [$T+J$], [Missing at least], [Gap],
  [P1 low], [82,527], [586,279,922,204,101,819], [5,862,800], [9,875],
@@ -245,7 +277,7 @@ where $e_i=l_i$ if $c_i>=0$ and $e_i=u_i$ otherwise. This accounts for every res
 == The limiting branch
 For a bound $U$ on the number present, it suffices to check
 $ 10^11 (total-U-1) < T+J. $
-The row counts on the preceding page exclude the header, membership tests and branch row. Together the six lists have 512,826 further rows. In Q1 low, $P$ is absent, $Q$ is present and at most $12 thin 042$ of the $24 thin 576$ sets of profile 3131 are missing. The two signed totals are
+The row counts in Section 8 exclude the header, membership tests and branch row. Together the six lists have 512,826 further rows. In Q1 low, $P$ is absent, $Q$ is present and at most $12 thin 042$ of the $24 thin 576$ sets of profile 3131 are missing. The two signed totals are
 $ T=559 thin 977 thin 775 thin 953 thin 315 thin 720, quad J=25 thin 362 thin 115 thin 739 thin 920 thin 037. $
 Dividing their sum by $10^11$ gives $5 thin 853 thin 398.91693235757$. The number of missing sets is integral, hence at least $5 thin 853 thin 399$. Subtracting from #total leaves #cap33. The other five branches give smaller bounds on family size. This completes the calculation in Lemma 4.
 
@@ -361,9 +393,9 @@ The lower-rank sources are those of Lopez~#link(<lop>)[\[5\]], including the com
 == The rank-eight argument
 The argument uses Lopez’s prefix tests, coupled inequalities, cover transfer and inverse shifts. The rank-eight part of this development supplies the six cases, the projections and variation inequalities, their certificates, and the quantitative induction and counts. The induction extends Lopez’s arguments with two and three witnesses.
 
-In `SixLeaves` the six inequalities are fields of `EMC.Leaves.Six`. The files `Dual` and `BoxSound` prove the signed summation and the bounds on the profile counts. Lean checks the contribution of each row type to the columns. For projections, `ReuseEvidence` allows two entries to use the same verified histogram with the same rank and, for six-sets, the same bound on the lifted sets. This reduces 1,012 entries to 972 representatives. The theorem `complete_check` in `AllMapsChecked` finishes the list. `RankReduction` then supplies `gap33` and `all_sizes` given the two rank inputs. The restricted argument runs through `ExteriorStep`, `MarkedStep`, `PriceSteps`, `ExteriorTable` and `RestrictedEight`. The boundary count uses `HybridCount`.
+The six inequalities are stated in `SixLeaves`. The proof uses `EMC.U.shifted_exterior` in `Six`, which performs the case split and applies six bounds to verified rows. In `Remainder`, `Dispatch.assemble` combines order, coupled, fixed, projection and variation rows. The files `Dual` and `BoxSound` justify summation and profile bounds. Lean checks the contribution of each row type to the columns. For projections, `ReuseEvidence` allows two entries to use the same verified histogram with the same rank and, for six-sets, the same bound on the lifted sets. This reduces 1,012 entries to 972 representatives. The theorem `complete_check` in `AllMapsChecked` finishes the list. `RankReduction` then supplies `gap33` and `all_sizes` given the two rank inputs. The restricted argument runs through `ExteriorStep`, `MarkedStep`, `PriceSteps`, `ExteriorTable` and `RestrictedEight`. The boundary count uses `HybridCount`.
 
-For a check of the tight branch, compare `q1Low` in `SixLeaves` with the integral cutoff in `LeafInterface`. The declarations `agree` and `exact_counts` in `VerifyQ1Low` compare the packed projection columns with the weighted rows. `Shadows` justifies the enumeration of ideals. `Shapes` contains the numerical tests.
+For the tight branch see `Q1Low.bound` in `Six` and the integral cutoff in `LeafInterface`. The file `paper/CheckPaper.lean` supplies all inputs and derives the bound with this cutoff. The declarations `agree` and `exact_counts` in `VerifyQ1Low` compare the packed projection columns with the weighted rows. `Shadows` justifies the enumeration of ideals. `Shapes` contains the numerical tests.
 
 #sec(15, [Reproduction and sources])
 == Two checks with different scopes
@@ -372,7 +404,7 @@ The formal development uses Lean 4.34.1. The source inventory in `proof/MODULES.
 The separate recount in `proof/finite` starts with six compressed lists and a table of local draws. It uses the lower-rank bounds as inputs. `profiles.py` indexes the profiles and recipes. `recount.cpp` enumerates the eight-sets, the 1,428 partial-profile queries and the 515,459,440 inputs across all 1,012 lift recipes. `sums.py` checks the local distributions, shadows and signed sums in exact arithmetic. The lists encode first-mark lifts by `R`, `H`, `I` (one group, shared marks, separate marks), multiple triggers by `M`, `D` (one or two groups), and variation by `V`, `W`. This recount shares the certificate data. Its output is unnecessary for Lean.
 
 == Draft status
-OpenAI Codex assisted with the proof development, computations, formalization, tests and preparation of this manuscript. This private draft makes no claim of authorship, priority or external referee review. The result concerns one choice of uniformity and forbidden matching size.
+OpenAI Codex assisted with the proof development, computations, formalization, tests and preparation of this manuscript. This preprint has not undergone external peer review. No authorship or priority claim is made. The result concerns one uniformity and one forbidden matching size. See the #link("https://github.com/rasmushjulskov/erdos-1020-eight-sets")[proof repository] for the source and checks.
 
 == References
 #let entry(n, body) = block(above: 10pt, below: 0pt)[
