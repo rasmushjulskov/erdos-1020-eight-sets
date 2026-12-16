@@ -26,6 +26,16 @@ Javi Lopez. Their upstream [MIT License](proof/licenses/LICENSE),
 [CC BY 4.0 notice](proof/licenses/LICENSE-DATA), and
 [third-party notices](proof/licenses/THIRD-PARTY-NOTICES.md) are preserved.
 
+## Prior work on five-sets (credit only)
+
+The five-set case with no four pairwise disjoint members was settled earlier by
+[Henry Chan Jung](https://doi.org/10.5281/zenodo.25082789) (11 December 2026).
+Javi Lopez also credits two contributions by jaredsaintaubin to Open Math Agents
+([252876](https://github.com/lefttosolve2/open-math-agents/pull/252876),
+[253987](https://github.com/lefttosolve2/open-math-agents/pull/253987)) for the
+ordinary bound. The five-set Lean proof in `proof/src/` comes from Javi Lopez's
+repository, not from these sources.
+
 ## Left-compression lemmas (Daniel-Antoniu Bence-Muk)
 
 The left-compression lemmas adapted via Javi Lopez's repository originate

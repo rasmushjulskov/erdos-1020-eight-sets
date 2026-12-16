@@ -1,5 +1,6 @@
 #set document(title: "Two obstructions to a large uncovered family on 33 points",
-  description: "Partial argument for the eight-set problem. Exploratory research note.", date: none)
+  description: "Partial argument for the eight-set problem. Exploratory research note.",
+  author: "Rasmus Hjulskov", date: none)
 #let ink = rgb("#172632")
 #let accent = rgb("#14586a")
 #let small(body) = text(size: 9pt, tracking: .45pt, fill: accent, smallcaps(body))
@@ -36,6 +37,8 @@
   #small[Extremal set theory #h(9pt) · #h(9pt) Partial argument]
   #v(9pt)
   #text(size: 23pt, weight: "bold")[Two obstructions to a large\ uncovered family on 33 points]
+  #v(4pt)
+  #text(size: 12.65pt)[Rasmus Hjulskov]
 ]
 #v(6pt)
 A family $F subset.eq bc([33],8)$ is _admissible_ if no four members are pairwise disjoint. It is _uncovered_ if no three points meet all members. The family of all eight-sets meeting a given triple has size
@@ -228,4 +231,4 @@ The interval arguments use the circle method of G. O. H. Katona, #link("https://
 
 The use of a signed intersection operator for exteriors and holes builds on the private project’s earlier slice estimates. Section 2 derives all multipliers used here directly. The manuscript’s shifting and one-exterior arguments supply the starting reductions.
 
-OpenAI Codex developed and drafted this exploratory argument with access to the private project. It has no separate Lean formalization or independent mathematical review. No authorship or priority claim is made. The main manuscript and its formal proof are unchanged.
+OpenAI Codex developed and drafted this exploratory argument with access to the private project. It has no separate Lean formalization or independent mathematical review. No claim of historical priority is made. The main manuscript and its formal proof are unchanged.
