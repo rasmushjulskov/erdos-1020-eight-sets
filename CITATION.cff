@@ -6,7 +6,7 @@ authors:
   - family-names: Hjulskov
     given-names: Rasmus
 repository-code: "https://github.com/rasmushjulskov/erdos-1020-eight-sets"
-date-released: "2026-12-16"
+date-released: "2026-12-17"
 license: MIT
 keywords:
   - erdos-matching-conjecture
