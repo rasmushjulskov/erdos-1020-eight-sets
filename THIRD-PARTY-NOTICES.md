@@ -26,15 +26,14 @@ Javi Lopez. Their upstream [MIT License](proof/licenses/LICENSE),
 [CC BY 4.0 notice](proof/licenses/LICENSE-DATA), and
 [third-party notices](proof/licenses/THIRD-PARTY-NOTICES.md) are preserved.
 
-## Prior work on five-sets (credit only)
+## Prior work on lower ranks (credit only)
 
-The five-set case with no four pairwise disjoint members was settled earlier by
-[Henry Chan Jung](https://doi.org/10.5281/zenodo.25082789) (11 December 2026).
-Javi Lopez also credits two contributions by jaredsaintaubin to Open Math Agents
-([252876](https://github.com/lefttosolve2/open-math-agents/pull/252876),
-[253987](https://github.com/lefttosolve2/open-math-agents/pull/253987)) for the
-ordinary bound. The five-set Lean proof in `proof/src/` comes from Javi Lopez's
-repository, not from these sources.
+The bundled `four_maximum` theorem covers `3 ≤ r ≤ 8` for `k = 4`:
+- **Three-sets (`r = 3`):** settled for all `n` by Peter Frankl (*Discrete Appl. Math.* 216 (2017), 562–581, building on Frankl–Rödl–Ruciński 2012 and Łuczak–Mieczkowska 2014).
+- **Four-sets (`r = 4, k = 4`):** Open Math Agents ([PR 252876](https://github.com/lefttosolve2/open-math-agents/pull/252876)) and Javi Lopez Theorem 1 (an unrefereed Sept. 2026 claim by Babanskyy also targets `r = 4` for all `k`).
+- **Five-sets (`r = 5, k = 4`):** settled earlier—both the ordinary maximum with extremal classification and the uncovered maximum for `n ≥ 20`—by [Henry Chan Jung](https://doi.org/10.5281/zenodo.25082789) (11 December 2026). Javi Lopez also credits two contributions by jaredsaintaubin to Open Math Agents ([252876](https://github.com/lefttosolve2/open-math-agents/pull/252876), [253987](https://github.com/lefttosolve2/open-math-agents/pull/253987)) for the ordinary bound.
+
+The Lean proofs for `r ≤ 7` in `proof/src/` come from Javi Lopez's repository, not from these sources.
 
 ## Left-compression lemmas (Daniel-Antoniu Bence-Muk)
 

@@ -6,7 +6,7 @@
       "name": "Hjulskov, Rasmus"
     }
   ],
-  "description": "<p>Machine-checked Lean 4 proof, six finite integer certificates, companion manuscripts, red-team verification suite and reproducible CI pipeline settling the eight-uniform case with matching number at most three (r = 8, k = 4) of the Erdős Matching Conjecture (Erdős Problem #1020) for every ground-set size n.</p><p>Main results formally verified in Lean 4 (standard axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only):</p><ul><li><strong>Theorem 1 (All-n maximum &amp; equality for r = 8, k = 4):</strong> Exact maximum C(n, 8) for n ≤ 31, C(31, 8) = 7,888,725 at n = 32, and C(n, 8) − C(n−3, 8) for all n ≥ 33, with complete classification of all maximizers — closing the entire range 33 ≤ n ≤ 52 between Kleitman (1968) and Frankl (2013).</li><li><strong>Theorem 2 (Strict gap at n = 33):</strong> Every admissible uncovered family of 8-sets on 33 points has at most 8,030,757 = B(33) − 474 members; any family of size ≥ 8,030,758 has a unique covering triple.</li><li><strong>Theorem 3 (Uncovered / Hilton–Milner &amp; labelled counts):</strong> For every n ≥ 36, the largest uncovered admissible family has size C(n, 8) − C(n−3, 8) + 1 − C(n−11, 7), attained uniquely by the Frankl–Kupavskii hybrid families H(L, x, E) — settling 36 ≤ n ≤ 223 below Frankl–Kupavskii (2018), with exact labelled counts.</li><li><strong>Higher-rank Lean bounds (r = 9–38):</strong> Exact maximum and equality for rank 9 at every n ∉ {37, 38} (n ≥ 39 vs. Frankl's n ≥ 60), explicit bounds and obstruction reductions at 37 and 38, uncovered classification for n ≥ 42, and improved unrestricted and uncovered thresholds across ranks 9–38.</li></ul><p>Builds on the six- and seven-set Lean formalization of Javi Lopez (commit <code>cecc1105fd6f</code>), compression lemmas of Daniel-Antoniu Bence-Muk (commit <code>ba22d9910ec2</code>), and statement definitions from Google DeepMind's Formal Conjectures (commit <code>9097e2f90e66</code>).</p>",
+  "description": "<p>Machine-checked Lean 4 proof, six finite integer certificates, companion manuscripts, red-team verification suite and reproducible CI pipeline settling the eight-uniform case with matching number at most three (r = 8, k = 4) of the Erdős Matching Conjecture (Erdős Problem #1020) for every ground-set size n.</p><p>Main results formally verified in Lean 4 (standard axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only):</p><ul><li><strong>Theorem 1 (All-n maximum &amp; equality for r = 8, k = 4):</strong> Exact maximum C(n, 8) for n ≤ 31, C(31, 8) = 7,888,725 at n = 32, and C(n, 8) − C(n−3, 8) for all n ≥ 33, with complete classification of all maximizers — closing the entire explicit range 33 ≤ n ≤ 52 between Kleitman (1968) and Frankl (2013).</li><li><strong>Theorem 2 (Strict gap at n = 33):</strong> Every admissible uncovered family of 8-sets on 33 points has at most 8,030,757 = B(33) − 474 members; any family of size ≥ 8,030,758 has a unique covering triple.</li><li><strong>Theorem 3 (Uncovered / Hilton–Milner &amp; labelled counts):</strong> For every n ≥ 36, the largest uncovered admissible family has size C(n, 8) − C(n−3, 8) + 1 − C(n−11, 7), attained uniquely by the Frankl–Kupavskii hybrid families H(L, x, E) — confirming Frankl–Kupavskii Conjecture 3 on 36 ≤ n ≤ 223 below Frankl–Kupavskii (JCTB 2019, Thm. 3), with exact labelled counts.</li><li><strong>Higher-rank Lean bounds (r = 9–38):</strong> Exact maximum and equality for rank 9 at every n ∉ {37, 38} (n ≥ 39 vs. Frankl's n ≥ 60), explicit bounds and obstruction reductions at 37 and 38, uncovered classification for n ≥ 42, and explicit unrestricted and uncovered thresholds across ranks 9–38 below 7r − 3 and 28r (complementing the non-explicit large-r Theorem 70 of Iarovikova et al. and Ling's r ≥ 2^45 − 4 cutoff).</li></ul><p>Builds on the six- and seven-set Lean formalization of Javi Lopez (commit <code>cecc1105fd6f</code>), compression lemmas of Daniel-Antoniu Bence-Muk (commit <code>ba22d9910ec2</code>), and statement definitions from Google DeepMind's Formal Conjectures (commit <code>9097e2f90e66</code>).</p>",
   "license": "mit",
   "keywords": [
     "Erdős Matching Conjecture",
@@ -55,12 +55,27 @@
       "scheme": "doi"
     },
     {
+      "identifier": "10.1016/j.jctb.2019.02.004",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2610.16203",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
       "identifier": "arXiv:2612.23446",
       "relation": "references",
       "scheme": "arxiv"
     },
     {
       "identifier": "arXiv:2612.23585",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.27190",
       "relation": "references",
       "scheme": "arxiv"
     }
